@@ -1,0 +1,48 @@
+-- Esquema de la base de datos del punto de venta
+
+CREATE TABLE IF NOT EXISTS usuarios (
+    id            INTEGER PRIMARY KEY AUTOINCREMENT,
+    nombre        TEXT NOT NULL,
+    usuario       TEXT NOT NULL UNIQUE,
+    password_hash TEXT NOT NULL
+    rol           TEXT NOT NULL CHECK (rol IN ('admin', 'cajero')),
+    activo        INTEGER NOT NULL DEFAULT 1
+    creado_en     TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS productos (
+    id              INTEGER PRIMARY KEY AUTOINCREMENT,
+    codigo_barras   TEXT NOT NULL UNIQUE,
+    nombre          TEXT NOT NULL,
+    precio_centavos INTEGER NOT NULL CHECK (precio_centavos >= 0),
+    costo_centavos  INTEGER NOT NULL DEFAULT 0 CHECK (costo_centavos >= 0),
+    stock           INTEGER NOT NULL DEFAULT 0,
+    stock_minimo    INTEGER NOT NULL DEFAULT 0,
+    activo          INTEGER NOT NULL DEFAULT 1,
+    creado_en       TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX IF NOT EXISTS idx_productos_nombre ON productos (nombre);
+
+CREATE TABLE IF NOT EXISTS ventas (
+    id              INTEGER PRIMARY KEY AUTOINCREMENT,
+    usuario_id      INTEGER NOT NULL REFERENCES usuario (id),
+    total_centavos  INTEGER NOT NULL CHECK (total_centavos >= 0),
+    pagado_centavos INTEGER NOT NULL CHECK (pagado_centavos >= 0),
+    cambio_centavos INTEGER NOT NULL CHECK (cambio_centavos >= 0),
+    metodo_pago     TEXT NOT NULL CHECK (metodo_pago IN ('efectivo', 'targeta')),
+    fecha           TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX IF NOT EXISTS idx_vetas_fecha ON ventas (fecha);
+
+CREATE TABLE IF NOT EXISTS detalle_venta (
+    id                       INTEGER PRIMARY KEY AUTOINCREMENT,
+    venta_id                 INTEGER NOT NULL REFERENCES ventas (id),
+    producto_id              INTEGER NOT NULL REFERENCES productos (id),
+    cantidad                 INTEGER NOT NULL CHECK (cantidad > 0),
+    precio_unitario_centavos INTEGER NOT NULL,
+    subtotal_centavos        INTEGER NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_detalle_ventas ON detalle_venta (venta_id);
