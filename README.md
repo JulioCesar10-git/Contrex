@@ -1,2 +1,2 @@
 # Contrex
-Un proyecto con Go
+Punto de venta con Golang
