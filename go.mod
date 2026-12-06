@@ -1,4 +1,4 @@
-module github.com/JulioCesar10-git/Contrex
+module contrex
 
 go 1.27.1
 

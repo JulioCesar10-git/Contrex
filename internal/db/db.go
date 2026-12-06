@@ -8,6 +8,7 @@ import (
 	_ "modernc.org/sqlite" // Driver de SQLite
 )
 
+//go:embed schema.sql
 var esquema string
 
 // Para guardar la conexion a la BD

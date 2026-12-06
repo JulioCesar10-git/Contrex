@@ -4,9 +4,9 @@ CREATE TABLE IF NOT EXISTS usuarios (
     id            INTEGER PRIMARY KEY AUTOINCREMENT,
     nombre        TEXT NOT NULL,
     usuario       TEXT NOT NULL UNIQUE,
-    password_hash TEXT NOT NULL
+    password_hash TEXT NOT NULL,
     rol           TEXT NOT NULL CHECK (rol IN ('admin', 'cajero')),
-    activo        INTEGER NOT NULL DEFAULT 1
+    activo        INTEGER NOT NULL DEFAULT 1,
     creado_en     TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
@@ -26,15 +26,15 @@ CREATE INDEX IF NOT EXISTS idx_productos_nombre ON productos (nombre);
 
 CREATE TABLE IF NOT EXISTS ventas (
     id              INTEGER PRIMARY KEY AUTOINCREMENT,
-    usuario_id      INTEGER NOT NULL REFERENCES usuario (id),
+    usuarios_id      INTEGER NOT NULL REFERENCES usuario (id),
     total_centavos  INTEGER NOT NULL CHECK (total_centavos >= 0),
     pagado_centavos INTEGER NOT NULL CHECK (pagado_centavos >= 0),
     cambio_centavos INTEGER NOT NULL CHECK (cambio_centavos >= 0),
-    metodo_pago     TEXT NOT NULL CHECK (metodo_pago IN ('efectivo', 'targeta')),
+    metodo_pago     TEXT NOT NULL CHECK (metodo_pago IN ('efectivo', 'tarjeta')),
     fecha           TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
-CREATE INDEX IF NOT EXISTS idx_vetas_fecha ON ventas (fecha);
+CREATE INDEX IF NOT EXISTS idx_ventas_fecha ON ventas (fecha);
 
 CREATE TABLE IF NOT EXISTS detalle_venta (
     id                       INTEGER PRIMARY KEY AUTOINCREMENT,
