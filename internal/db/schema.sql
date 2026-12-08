@@ -26,7 +26,7 @@ CREATE INDEX IF NOT EXISTS idx_productos_nombre ON productos (nombre);
 
 CREATE TABLE IF NOT EXISTS ventas (
     id              INTEGER PRIMARY KEY AUTOINCREMENT,
-    usuarios_id      INTEGER NOT NULL REFERENCES usuario (id),
+    usuario_id      INTEGER NOT NULL REFERENCES usuarios (id),
     total_centavos  INTEGER NOT NULL CHECK (total_centavos >= 0),
     pagado_centavos INTEGER NOT NULL CHECK (pagado_centavos >= 0),
     cambio_centavos INTEGER NOT NULL CHECK (cambio_centavos >= 0),
