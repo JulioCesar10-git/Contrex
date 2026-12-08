@@ -63,16 +63,16 @@ const (
 	PagoTargeta  MetodoPago = "targeta"
 )
 
-// Venta para el ticket completp
+// Venta para el ticket completo
 type Venta struct {
 	ID             int64
-	UsuarioID      int64 // Informacion del usuario que cobro
+	UsuarioID      int64
 	TotalCentavos  int64
 	PagadoCentavos int64
 	CambioCentavos int64
 	MetodoPago     MetodoPago
 	Fecha          time.Time
-	Detalles       []DetalleVenta // Detalles del ticket
+	Detalles       []DetalleVenta
 }
 
 // Detelle de venta del ticket
@@ -85,7 +85,7 @@ type DetalleVenta struct {
 	SubtotalCentavos       int64
 }
 
-// C0onvierte centavos a texto para mostrarlo
+// Convierte centavos a texto para mostrarlo
 func FormatoPesos(centavos int64) string {
 	signo := ""
 	if centavos < 0 {
