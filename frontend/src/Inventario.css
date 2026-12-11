@@ -1,0 +1,203 @@
+/* Pantalla de inventario. Reusa los colores de la caja. */
+.inv {
+  height: 100%;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 16px;
+  padding: 16px;
+  background: #0f1115;
+  color: #e7e9ee;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 15px;
+  text-align: left;
+}
+
+.inv input {
+  font: inherit;
+  color: inherit;
+  background: #1a1d24;
+  border: 1px solid #2c313c;
+  border-radius: 8px;
+  padding: 10px 12px;
+  outline: none;
+  box-sizing: border-box;
+  width: 100%;
+}
+.inv input:focus {
+  border-color: #4f8cff;
+}
+.inv input:disabled {
+  opacity: 0.5;
+}
+.inv input[type="number"]::-webkit-outer-spin-button,
+.inv input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.inv button {
+  font: inherit;
+  cursor: pointer;
+  border: none;
+  border-radius: 8px;
+}
+
+/* ---------- Lista ---------- */
+.lista {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+}
+
+.filtros {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.chk {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  color: #c3c8d4;
+  cursor: pointer;
+}
+.chk input {
+  width: auto;
+}
+
+.inv .tabla {
+  flex: 1;
+  overflow-y: auto;
+  background: #15181e;
+  border: 1px solid #23272f;
+  border-radius: 10px;
+}
+.inv table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.inv th {
+  position: sticky;
+  top: 0;
+  background: #1a1d24;
+  color: #8a93a6;
+  font-weight: 500;
+  font-size: 13px;
+  text-align: left;
+  padding: 10px 12px;
+}
+.inv td {
+  padding: 10px 12px;
+  border-top: 1px solid #23272f;
+}
+.inv td small {
+  display: block;
+  color: #6b7385;
+  font-size: 12px;
+}
+.inv tbody tr {
+  cursor: pointer;
+}
+.inv tbody tr:hover {
+  background: #1a1d24;
+}
+.inv tbody tr.sel {
+  background: #1d2b45;
+}
+.inv .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.bajo {
+  background: #3a1518;
+  color: #ffb4bb;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.inv .vacio {
+  text-align: center;
+  color: #6b7385;
+  padding: 48px 0;
+}
+
+/* ---------- Formulario ---------- */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: #15181e;
+  border: 1px solid #23272f;
+  border-radius: 10px;
+  padding: 16px;
+  overflow-y: auto;
+}
+.form h2 {
+  margin: 0 0 4px;
+  font-size: 18px;
+}
+.form label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: #8a93a6;
+  font-size: 13px;
+}
+.form label input {
+  color: #e7e9ee;
+  font-size: 15px;
+}
+.dos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.margen {
+  background: #13251b;
+  color: #7ee2a8;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+.margen.neg {
+  background: #3a1518;
+  color: #ffb4bb;
+}
+
+.inv .ok {
+  background: #13251b;
+  border: 1px solid #2f7d4f;
+  color: #7ee2a8;
+  padding: 10px 12px;
+  border-radius: 8px;
+}
+.inv .error {
+  background: #3a1518;
+  border: 1px solid #a8323d;
+  color: #ffb4bb;
+  padding: 10px 12px;
+  border-radius: 8px;
+}
+
+.guardar {
+  background: #2f7d4f;
+  color: #fff;
+  font-weight: 600;
+  padding: 14px;
+  margin-top: auto;
+}
+.guardar:hover {
+  background: #379160;
+}
+.limpiar {
+  background: transparent;
+  color: #8a93a6;
+  border: 1px solid #2c313c !important;
+  padding: 10px;
+}

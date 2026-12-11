@@ -10,6 +10,17 @@ export interface Estado {
     "piezas": number;
 }
 
+export interface Prod {
+    "id": number;
+    "codigo": string;
+    "nombre": string;
+    "precio": number;
+    "costo": number;
+    "stock": number;
+    "minimo": number;
+    "bajo": boolean;
+}
+
 /**
  * Fila de la tabla del carrito
  */

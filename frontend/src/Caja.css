@@ -1,7 +1,7 @@
-/* Pantalla de caja: ocupa toda la ventana y tapa el fondo de la plantilla */
+/* Pantalla de caja: ocupa todo el espacio debajo del menú */
 .caja {
-  position: fixed;
-  inset: 0;
+  height: 100%;
+  box-sizing: border-box;
   display: grid;
   grid-template-columns: 1fr 340px;
   gap: 16px;

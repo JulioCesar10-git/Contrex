@@ -22,7 +22,6 @@ export default function Caja() {
   const [err, setErr] = useState("");
   const scan = useRef<HTMLInputElement>(null);
 
-  // Go puede mandar la lista como null
   const items = est.items ?? [];
 
   // Carga el carrito
@@ -46,7 +45,7 @@ export default function Caja() {
       setErr("");
     } catch (e) {
       setErr(msg(e));
-      setEst(await api.Ver()); // si falló, recargamos como quedó
+      setEst(await api.Ver()); 
     }
     foco();
   }
@@ -66,9 +65,10 @@ export default function Caja() {
     run(api.Cambiar(id, n));
   }
 
-  // Cálculos para el panel de cobro
+  // Cálculos para el panel de cobro 
   const pagoC = Math.round((parseFloat(pago) || 0) * 100);
   const cambio = pagoC - est.total;
+  const falta = pago !== "" && cambio < 0; // solo avisa si ya escribió cuánto paga
   const puede =
     items.length > 0 && (metodo === "tarjeta" || pagoC >= est.total);
 
@@ -135,7 +135,7 @@ export default function Caja() {
                   <td className="num">{$(it.precio)}</td>
                   <td className="num">
                     <input
-                      key={it.cant} // se reinicia cuando Go cambia la cantidad
+                      key={it.cant} 
                       className="cant"
                       type="number"
                       min={1}
@@ -194,8 +194,8 @@ export default function Caja() {
                 </button>
               ))}
             </div>
-            <div className={"cambio" + (cambio < 0 ? " falta" : "")}>
-              <span>{cambio < 0 ? "Falta" : "Cambio"}</span>
+            <div className={"cambio" + (falta ? " falta" : "")}>
+              <span>{falta ? "Falta" : "Cambio"}</span>
               <strong>{pago ? $(Math.abs(cambio)) : "—"}</strong>
             </div>
           </div>

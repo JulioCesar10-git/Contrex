@@ -39,7 +39,8 @@ func main() {
 		Name:        "contrex",
 		Description: "Punto de venta de escritorio", // ← cambiado
 		Services: []application.Service{
-			application.NewService(caja), // ← nuevo
+			application.NewService(caja),
+			application.NewService(&Inventario{store: store}),
 		},
 		Assets: application.AssetOptions{
 			Handler: application.AssetFileServerFS(assets),
