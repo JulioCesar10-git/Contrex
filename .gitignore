@@ -38,3 +38,13 @@ frontend/node_modules/
 frontend/dist/*
 !frontend/dist/.gitkeep
 bin/
+
+# Bases de datos
+*.db
+
+# Ejecutable que crea "go build ." en la raíz
+/contrex
+
+# Cachés de Wails / Task / Android
+.task/
+build/android/.gradle/

@@ -1,0 +1,257 @@
+/* Pantalla de caja: ocupa toda la ventana y tapa el fondo de la plantilla */
+.caja {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 16px;
+  padding: 16px;
+  background: #0f1115;
+  color: #e7e9ee;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 15px;
+  text-align: left;
+}
+
+.caja button {
+  font: inherit;
+  cursor: pointer;
+  border: none;
+  border-radius: 8px;
+}
+.caja button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.caja input {
+  font: inherit;
+  color: inherit;
+  background: #1a1d24;
+  border: 1px solid #2c313c;
+  border-radius: 8px;
+  padding: 10px 12px;
+  outline: none;
+}
+.caja input:focus {
+  border-color: #4f8cff;
+}
+
+/* ---------- Izquierda ---------- */
+.izq {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+}
+
+.scan {
+  width: 100%;
+  box-sizing: border-box;
+  font-size: 18px !important;
+  padding: 14px 16px !important;
+}
+
+.error {
+  background: #3a1518;
+  border: 1px solid #a8323d;
+  color: #ffb4bb;
+  padding: 10px 12px;
+  border-radius: 8px;
+}
+
+.tabla {
+  flex: 1;
+  overflow-y: auto;
+  background: #15181e;
+  border: 1px solid #23272f;
+  border-radius: 10px;
+}
+
+.tabla table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.tabla th {
+  position: sticky;
+  top: 0;
+  background: #1a1d24;
+  color: #8a93a6;
+  font-weight: 500;
+  font-size: 13px;
+  text-align: left;
+  padding: 10px 12px;
+}
+.tabla td {
+  padding: 10px 12px;
+  border-top: 1px solid #23272f;
+  vertical-align: middle;
+}
+.tabla td small {
+  display: block;
+  color: #6b7385;
+  font-size: 12px;
+}
+.num {
+  text-align: right !important;
+  font-variant-numeric: tabular-nums;
+}
+
+.cant {
+  width: 64px;
+  text-align: right;
+  padding: 6px 8px !important;
+}
+
+.quitar {
+  background: transparent;
+  color: #8a93a6;
+  padding: 4px 8px;
+}
+.quitar:hover {
+  background: #3a1518;
+  color: #ffb4bb;
+}
+
+.vacio {
+  text-align: center;
+  color: #6b7385;
+  padding: 48px 0;
+}
+
+/* ---------- Derecha ---------- */
+.der {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.total {
+  background: #15181e;
+  border: 1px solid #23272f;
+  border-radius: 10px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+}
+.total span,
+.pago label {
+  color: #8a93a6;
+  font-size: 13px;
+}
+.total strong {
+  font-size: 40px;
+  font-variant-numeric: tabular-nums;
+}
+.total small {
+  color: #6b7385;
+}
+
+.metodos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.metodos button {
+  background: #1a1d24;
+  color: #c3c8d4;
+  padding: 10px;
+  border: 1px solid #2c313c;
+}
+.metodos button.activo {
+  background: #1d2b45;
+  border-color: #4f8cff;
+  color: #fff;
+}
+
+.pago {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.pago input {
+  font-size: 20px;
+  text-align: right;
+}
+
+.rapidos {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+.rapidos button {
+  background: #1a1d24;
+  color: #c3c8d4;
+  padding: 8px 0;
+  border: 1px solid #2c313c;
+}
+.rapidos button:hover {
+  border-color: #4f8cff;
+}
+
+.cambio {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #13251b;
+  color: #7ee2a8;
+}
+.cambio strong {
+  font-size: 22px;
+  font-variant-numeric: tabular-nums;
+}
+.cambio.falta {
+  background: #3a1518;
+  color: #ffb4bb;
+}
+
+.cobrar {
+  background: #2f7d4f;
+  color: #fff;
+  font-size: 20px !important;
+  font-weight: 600;
+  padding: 16px;
+  margin-top: auto;
+}
+.cobrar:not(:disabled):hover {
+  background: #379160;
+}
+.cobrar kbd {
+  font-size: 12px;
+  opacity: 0.7;
+  margin-left: 6px;
+}
+
+.cancelar {
+  background: transparent;
+  color: #8a93a6;
+  border: 1px solid #2c313c !important;
+  padding: 10px;
+}
+.cancelar:not(:disabled):hover {
+  color: #ffb4bb;
+  border-color: #a8323d !important;
+}
+
+.ticket {
+  background: #13251b;
+  border: 1px solid #2f7d4f;
+  border-radius: 10px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: #7ee2a8;
+}
+.ticket strong {
+  font-size: 20px;
+}
+
+/* Quita las flechitas de los campos numéricos */
+.caja input[type="number"]::-webkit-outer-spin-button,
+.caja input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}

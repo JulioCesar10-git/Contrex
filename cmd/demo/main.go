@@ -11,11 +11,13 @@ import (
 )
 
 func main() {
-	store, err := db.Abrir("pos.db")
+	ruta, err := db.Ruta()
 	if err != nil {
-		log.Fatal(err) // muestra el error y termina el programa
+		log.Fatal(err)
 	}
-	defer store.Cerrar()
+	log.Println("Base de datos:", ruta)
+
+	store, err := db.Abrir(ruta)
 
 	cargarEjemplos(store)
 	cajero := asegurarCajero(store)

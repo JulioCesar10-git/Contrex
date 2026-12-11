@@ -5,7 +5,7 @@ import (
 	"log"
 	"time"
 
-	"contrex/internal/db" // ← nuevo
+	"contrex/internal/db"
 
 	"github.com/wailsapp/wails/v3/pkg/application"
 )
@@ -22,11 +22,13 @@ func init() {
 
 func main() {
 	// ← nuevo: abrir la base de datos y preparar la caja
-	store, err := db.Abrir("contrex.db")
+	ruta, err := db.Ruta()
 	if err != nil {
 		log.Fatal(err)
 	}
-	defer store.Cerrar()
+	log.Println("Base de datos:", ruta)
+
+	store, err := db.Abrir(ruta)
 
 	caja, err := NuevaCaja(store)
 	if err != nil {
@@ -37,7 +39,6 @@ func main() {
 		Name:        "contrex",
 		Description: "Punto de venta de escritorio", // ← cambiado
 		Services: []application.Service{
-			application.NewService(&GreetService{}),
 			application.NewService(caja), // ← nuevo
 		},
 		Assets: application.AssetOptions{
