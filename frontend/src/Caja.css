@@ -255,3 +255,45 @@
   -webkit-appearance: none;
   margin: 0;
 }
+
+/* ---------- Sugerencias al buscar por nombre ---------- */
+.buscador {
+  position: relative; /* la lista se acomoda justo debajo del campo */
+}
+.sug {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 10;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  background: #1a1d24;
+  border: 1px solid #2c313c;
+  border-radius: 10px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+}
+.sug li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.sug li.marcado {
+  background: #1d2b45;
+}
+.sug li.agotado {
+  opacity: 0.5;
+}
+.sug small {
+  display: block;
+  color: #6b7385;
+  font-size: 12px;
+}
+.der-sug {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}

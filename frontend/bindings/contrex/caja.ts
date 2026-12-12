@@ -10,6 +10,13 @@ import { Call as $Call, CancellablePromise as $CancellablePromise } from "@wails
 import * as $models from "./models.js";
 
 /**
+ * Suma una pieza de un producto por su ID
+ */
+export function Agregar(id: number): $CancellablePromise<$models.Estado> {
+    return $Call.ByID(3341000376, id);
+}
+
+/**
  * Pone una cantidad exacta a un producto del carrito
  */
 export function Cambiar(id: number, cant: number): $CancellablePromise<$models.Estado> {

@@ -94,6 +94,19 @@ func (k *Caja) Escanear(cod string) (Estado, error) {
 	return k.estado(), err
 }
 
+// Suma una pieza de un producto por su ID
+func (k *Caja) Agregar(id int64) (Estado, error) {
+	k.mu.Lock()
+	defer k.mu.Unlock()
+
+	p, err := k.store.ProductoPorID(id)
+	if err != nil {
+		return k.estado(), err
+	}
+	err = k.c.Agregar(p, 1)
+	return k.estado(), err
+}
+
 // Pone una cantidad exacta a un producto del carrito
 func (k *Caja) Cambiar(id, cant int64) (Estado, error) {
 	k.mu.Lock()

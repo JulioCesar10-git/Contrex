@@ -78,6 +78,17 @@ func (s *Store) ProductoPorCodigo(codigo string) (models.Producto, error) {
 	return p, err
 }
 
+func (s *Store) ProductoPorID(id int64) (models.Producto, error) {
+	fila := s.conn.QueryRow(
+		`SELECT `+columnasProducto+` FROM productos WHERE id = ? AND activo = 1`, id)
+
+	p, err := escanearProducto(fila)
+	if errors.Is(err, sql.ErrNoRows) {
+		return models.Producto{}, ErrProductoNoEncontrado
+	}
+	return p, err
+}
+
 func (s *Store) BuscarProductos(texto string) ([]models.Producto, error) {
 	patron := "%" + texto + "%"
 	filas, err := s.conn.Query(

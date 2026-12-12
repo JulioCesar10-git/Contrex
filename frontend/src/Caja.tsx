@@ -1,17 +1,14 @@
 import { useEffect, useRef, useState } from "react";
-import { Caja as api } from "../bindings/contrex";
-import type { Estado, Ticket } from "../bindings/contrex/models";
+import { Caja as api, Inventario as inv } from "../bindings/contrex";
+import type { Estado, Prod, Ticket } from "../bindings/contrex/models";
+import { $, msg } from "./util";
 import "./Caja.css";
 
 type Metodo = "efectivo" | "tarjeta";
 
 const vacio: Estado = { items: [], total: 0, piezas: 0 };
 
-const $ = (c: number) =>
-  (c / 100).toLocaleString("es-MX", { style: "currency", currency: "MXN" });
-
-const msg = (e: unknown) =>
-  e instanceof Error ? e.message : String((e as { message?: string })?.message ?? e);
+const esNombre = (t: string) => /\D/.test(t.trim());
 
 export default function Caja() {
   const [est, setEst] = useState<Estado>(vacio);
@@ -20,11 +17,12 @@ export default function Caja() {
   const [metodo, setMetodo] = useState<Metodo>("efectivo");
   const [tk, setTk] = useState<Ticket | null>(null);
   const [err, setErr] = useState("");
+  const [sug, setSug] = useState<Prod[]>([]); 
+  const [sel, setSel] = useState(0); 
   const scan = useRef<HTMLInputElement>(null);
 
   const items = est.items ?? [];
 
-  // Carga el carrito
   useEffect(() => {
     api.Ver().then(setEst);
   }, []);
@@ -35,10 +33,26 @@ export default function Caja() {
     return () => clearTimeout(t);
   }, [err]);
 
-  // Regresa el cursor al campo del lector
+  useEffect(() => {
+    const t = cod.trim();
+    if (!esNombre(t) || t.length < 2) {
+      setSug([]);
+      return;
+    }
+    const id = setTimeout(async () => {
+      try {
+        const r = (await inv.Buscar(t)) ?? [];
+        setSug(r.slice(0, 8));
+        setSel(0);
+      } catch (e) {
+        setErr(msg(e));
+      }
+    }, 150);
+    return () => clearTimeout(id);
+  }, [cod]);
+
   const foco = () => scan.current?.focus();
 
-  // Ejecuta una llamada a Go que regresa el Estado y actualiza la pantalla
   async function run(p: Promise<Estado>) {
     try {
       setEst(await p);
@@ -51,12 +65,34 @@ export default function Caja() {
   }
 
   function escanear(e: React.FormEvent) {
-    e.preventDefault(); // evita que el formulario recargue la página
+    e.preventDefault();
     const c = cod.trim();
     if (!c) return;
+    if (sug.length > 0) return elegir(sug[sel]); 
+    if (esNombre(c)) return setErr(`No hay productos que coincidan con "${c}"`);
     setCod("");
     setTk(null);
     run(api.Escanear(c));
+  }
+
+  function elegir(p: Prod) {
+    setCod("");
+    setSug([]);
+    setTk(null);
+    run(api.Agregar(p.id));
+  }
+
+  function teclas(e: React.KeyboardEvent) {
+    if (sug.length === 0) return;
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      setSel((sel + 1) % sug.length);
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      setSel((sel - 1 + sug.length) % sug.length);
+    } else if (e.key === "Escape") {
+      setCod("");
+    }
   }
 
   function cambiar(id: number, v: string, actual: number) {
@@ -65,10 +101,9 @@ export default function Caja() {
     run(api.Cambiar(id, n));
   }
 
-  // Cálculos para el panel de cobro 
   const pagoC = Math.round((parseFloat(pago) || 0) * 100);
   const cambio = pagoC - est.total;
-  const falta = pago !== "" && cambio < 0; // solo avisa si ya escribió cuánto paga
+  const falta = pago !== "" && cambio < 0;
   const puede =
     items.length > 0 && (metodo === "tarjeta" || pagoC >= est.total);
 
@@ -85,7 +120,6 @@ export default function Caja() {
     foco();
   }
 
-  // Atajo de teclado: F12 cobra.
   useEffect(() => {
     const tecla = (e: KeyboardEvent) => {
       if (e.key === "F12") {
@@ -101,15 +135,40 @@ export default function Caja() {
     <div className="caja">
       {/* ------- Izquierda: lector y carrito ------- */}
       <section className="izq">
-        <form onSubmit={escanear}>
+        <form onSubmit={escanear} className="buscador">
           <input
             ref={scan}
             className="scan"
             autoFocus
             value={cod}
             onChange={(e) => setCod(e.target.value)}
-            placeholder="Escanea o escribe el código y presiona Enter"
+            onKeyDown={teclas}
+            placeholder="Escanea el código o escribe el nombre del producto"
           />
+          {sug.length > 0 && (
+            <ul className="sug">
+              {sug.map((p, i) => (
+                <li
+                  key={p.id}
+                  className={(i === sel ? "marcado " : "") + (p.stock <= 0 ? "agotado" : "")}
+                  onMouseEnter={() => setSel(i)}
+                  onMouseDown={(e) => {
+                    e.preventDefault();
+                    elegir(p);
+                  }}
+                >
+                  <span>
+                    {p.nombre}
+                    <small>{p.codigo}</small>
+                  </span>
+                  <span className="der-sug">
+                    {$(p.precio)}
+                    <small>{p.stock > 0 ? `${p.stock} en stock` : "Agotado"}</small>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
         </form>
 
         {err && <div className="error">{err}</div>}
