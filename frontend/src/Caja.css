@@ -6,8 +6,8 @@
   grid-template-columns: 1fr 340px;
   gap: 16px;
   padding: 16px;
-  background: #0f1115;
-  color: #e7e9ee;
+  background: #eef7f3;
+  color: #0f3d31;
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   font-size: 15px;
   text-align: left;
@@ -27,14 +27,14 @@
 .caja input {
   font: inherit;
   color: inherit;
-  background: #1a1d24;
-  border: 1px solid #2c313c;
+  background: #f4faf7;
+  border: 1px solid #cfe5db;
   border-radius: 8px;
   padding: 10px 12px;
   outline: none;
 }
 .caja input:focus {
-  border-color: #4f8cff;
+  border-color: #10b981;
 }
 
 /* ---------- Izquierda ---------- */
@@ -53,9 +53,9 @@
 }
 
 .error {
-  background: #3a1518;
-  border: 1px solid #a8323d;
-  color: #ffb4bb;
+  background: #fde8eb;
+  border: 1px solid #f0a3ad;
+  color: #b4232f;
   padding: 10px 12px;
   border-radius: 8px;
 }
@@ -63,8 +63,8 @@
 .tabla {
   flex: 1;
   overflow-y: auto;
-  background: #15181e;
-  border: 1px solid #23272f;
+  background: #ffffff;
+  border: 1px solid #dcefe6;
   border-radius: 10px;
 }
 
@@ -75,8 +75,8 @@
 .tabla th {
   position: sticky;
   top: 0;
-  background: #1a1d24;
-  color: #8a93a6;
+  background: #f4faf7;
+  color: #4b7d6d;
   font-weight: 500;
   font-size: 13px;
   text-align: left;
@@ -84,12 +84,12 @@
 }
 .tabla td {
   padding: 10px 12px;
-  border-top: 1px solid #23272f;
+  border-top: 1px solid #dcefe6;
   vertical-align: middle;
 }
 .tabla td small {
   display: block;
-  color: #6b7385;
+  color: #7a9e91;
   font-size: 12px;
 }
 .num {
@@ -105,17 +105,17 @@
 
 .quitar {
   background: transparent;
-  color: #8a93a6;
+  color: #4b7d6d;
   padding: 4px 8px;
 }
 .quitar:hover {
-  background: #3a1518;
-  color: #ffb4bb;
+  background: #fde8eb;
+  color: #b4232f;
 }
 
 .vacio {
   text-align: center;
-  color: #6b7385;
+  color: #7a9e91;
   padding: 48px 0;
 }
 
@@ -127,8 +127,8 @@
 }
 
 .total {
-  background: #15181e;
-  border: 1px solid #23272f;
+  background: #ffffff;
+  border: 1px solid #dcefe6;
   border-radius: 10px;
   padding: 16px;
   display: flex;
@@ -136,7 +136,7 @@
 }
 .total span,
 .pago label {
-  color: #8a93a6;
+  color: #4b7d6d;
   font-size: 13px;
 }
 .total strong {
@@ -144,7 +144,7 @@
   font-variant-numeric: tabular-nums;
 }
 .total small {
-  color: #6b7385;
+  color: #7a9e91;
 }
 
 .metodos {
@@ -153,15 +153,16 @@
   gap: 8px;
 }
 .metodos button {
-  background: #1a1d24;
-  color: #c3c8d4;
+  background: #f4faf7;
+  color: #24584a;
   padding: 10px;
-  border: 1px solid #2c313c;
+  border: 1px solid #cfe5db;
 }
 .metodos button.activo {
-  background: #1d2b45;
-  border-color: #4f8cff;
-  color: #fff;
+  background: #d6f3e7;
+  border-color: #10b981;
+  color: #0b6650;
+  font-weight: 600;
 }
 
 .pago {
@@ -180,13 +181,13 @@
   gap: 6px;
 }
 .rapidos button {
-  background: #1a1d24;
-  color: #c3c8d4;
+  background: #f4faf7;
+  color: #24584a;
   padding: 8px 0;
-  border: 1px solid #2c313c;
+  border: 1px solid #cfe5db;
 }
 .rapidos button:hover {
-  border-color: #4f8cff;
+  border-color: #10b981;
 }
 
 .cambio {
@@ -195,20 +196,20 @@
   align-items: baseline;
   padding: 10px 12px;
   border-radius: 8px;
-  background: #13251b;
-  color: #7ee2a8;
+  background: #e3f7ee;
+  color: #0b7a5c;
 }
 .cambio strong {
   font-size: 22px;
   font-variant-numeric: tabular-nums;
 }
 .cambio.falta {
-  background: #3a1518;
-  color: #ffb4bb;
+  background: #fde8eb;
+  color: #b4232f;
 }
 
 .cobrar {
-  background: #2f7d4f;
+  background: #12a37c;
   color: #fff;
   font-size: 20px !important;
   font-weight: 600;
@@ -216,7 +217,7 @@
   margin-top: auto;
 }
 .cobrar:not(:disabled):hover {
-  background: #379160;
+  background: #0f8a68;
 }
 .cobrar kbd {
   font-size: 12px;
@@ -226,24 +227,24 @@
 
 .cancelar {
   background: transparent;
-  color: #8a93a6;
-  border: 1px solid #2c313c !important;
+  color: #4b7d6d;
+  border: 1px solid #cfe5db !important;
   padding: 10px;
 }
 .cancelar:not(:disabled):hover {
-  color: #ffb4bb;
-  border-color: #a8323d !important;
+  color: #b4232f;
+  border-color: #f0a3ad !important;
 }
 
 .ticket {
-  background: #13251b;
-  border: 1px solid #2f7d4f;
+  background: #e3f7ee;
+  border: 1px solid #12a37c;
   border-radius: 10px;
   padding: 12px;
   display: flex;
   flex-direction: column;
   gap: 4px;
-  color: #7ee2a8;
+  color: #0b7a5c;
 }
 .ticket strong {
   font-size: 20px;
@@ -269,10 +270,10 @@
   margin: 0;
   padding: 4px;
   list-style: none;
-  background: #1a1d24;
-  border: 1px solid #2c313c;
+  background: #f4faf7;
+  border: 1px solid #cfe5db;
   border-radius: 10px;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 12px 32px rgba(10, 60, 45, 0.15);
 }
 .sug li {
   display: flex;
@@ -283,14 +284,14 @@
   cursor: pointer;
 }
 .sug li.marcado {
-  background: #1d2b45;
+  background: #d6f3e7;
 }
 .sug li.agotado {
   opacity: 0.5;
 }
 .sug small {
   display: block;
-  color: #6b7385;
+  color: #7a9e91;
   font-size: 12px;
 }
 .der-sug {

@@ -6,8 +6,8 @@
   grid-template-columns: 1fr 340px;
   gap: 16px;
   padding: 16px;
-  background: #0f1115;
-  color: #e7e9ee;
+  background: #eef7f3;
+  color: #0f3d31;
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   font-size: 15px;
   text-align: left;
@@ -16,8 +16,8 @@
 .inv input {
   font: inherit;
   color: inherit;
-  background: #1a1d24;
-  border: 1px solid #2c313c;
+  background: #f4faf7;
+  border: 1px solid #cfe5db;
   border-radius: 8px;
   padding: 10px 12px;
   outline: none;
@@ -25,7 +25,7 @@
   width: 100%;
 }
 .inv input:focus {
-  border-color: #4f8cff;
+  border-color: #10b981;
 }
 .inv input:disabled {
   opacity: 0.5;
@@ -61,7 +61,7 @@
   align-items: center;
   gap: 6px;
   white-space: nowrap;
-  color: #c3c8d4;
+  color: #24584a;
   cursor: pointer;
 }
 .chk input {
@@ -71,8 +71,8 @@
 .inv .tabla {
   flex: 1;
   overflow-y: auto;
-  background: #15181e;
-  border: 1px solid #23272f;
+  background: #ffffff;
+  border: 1px solid #dcefe6;
   border-radius: 10px;
 }
 .inv table {
@@ -82,8 +82,8 @@
 .inv th {
   position: sticky;
   top: 0;
-  background: #1a1d24;
-  color: #8a93a6;
+  background: #f4faf7;
+  color: #4b7d6d;
   font-weight: 500;
   font-size: 13px;
   text-align: left;
@@ -91,21 +91,21 @@
 }
 .inv td {
   padding: 10px 12px;
-  border-top: 1px solid #23272f;
+  border-top: 1px solid #dcefe6;
 }
 .inv td small {
   display: block;
-  color: #6b7385;
+  color: #7a9e91;
   font-size: 12px;
 }
 .inv tbody tr {
   cursor: pointer;
 }
 .inv tbody tr:hover {
-  background: #1a1d24;
+  background: #f4faf7;
 }
 .inv tbody tr.sel {
-  background: #1d2b45;
+  background: #d6f3e7;
 }
 .inv .num {
   text-align: right;
@@ -113,8 +113,8 @@
 }
 
 .bajo {
-  background: #3a1518;
-  color: #ffb4bb;
+  background: #fde8eb;
+  color: #b4232f;
   padding: 2px 8px;
   border-radius: 999px;
   font-weight: 600;
@@ -122,7 +122,7 @@
 
 .inv .vacio {
   text-align: center;
-  color: #6b7385;
+  color: #7a9e91;
   padding: 48px 0;
 }
 
@@ -131,8 +131,8 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
-  background: #15181e;
-  border: 1px solid #23272f;
+  background: #ffffff;
+  border: 1px solid #dcefe6;
   border-radius: 10px;
   padding: 16px;
   overflow-y: auto;
@@ -145,11 +145,11 @@
   display: flex;
   flex-direction: column;
   gap: 4px;
-  color: #8a93a6;
+  color: #4b7d6d;
   font-size: 13px;
 }
 .form label input {
-  color: #e7e9ee;
+  color: #0f3d31;
   font-size: 15px;
 }
 .dos {
@@ -159,45 +159,57 @@
 }
 
 .margen {
-  background: #13251b;
-  color: #7ee2a8;
+  background: #e3f7ee;
+  color: #0b7a5c;
   padding: 8px 12px;
   border-radius: 8px;
   font-size: 14px;
 }
 .margen.neg {
-  background: #3a1518;
-  color: #ffb4bb;
+  background: #fde8eb;
+  color: #b4232f;
 }
 
 .inv .ok {
-  background: #13251b;
-  border: 1px solid #2f7d4f;
-  color: #7ee2a8;
+  background: #e3f7ee;
+  border: 1px solid #12a37c;
+  color: #0b7a5c;
   padding: 10px 12px;
   border-radius: 8px;
 }
 .inv .error {
-  background: #3a1518;
-  border: 1px solid #a8323d;
-  color: #ffb4bb;
+  background: #fde8eb;
+  border: 1px solid #f0a3ad;
+  color: #b4232f;
   padding: 10px 12px;
   border-radius: 8px;
 }
 
 .guardar {
-  background: #2f7d4f;
+  background: #12a37c;
   color: #fff;
   font-weight: 600;
   padding: 14px;
   margin-top: auto;
 }
 .guardar:hover {
-  background: #379160;
+  background: #0f8a68;
 }
 .limpiar {
   background: transparent;
-  color: #8a93a6;
-  border: 1px solid #2c313c !important;
+  color: #4b7d6d;
+  border: 1px solid #cfe5db !important;
   padding: 10px;
+}
+
+/* Listas desplegables (rol en Usuarios) */
+.inv select {
+  font: inherit;
+  font-size: 15px;
+  color: #0f3d31;
+  background: #f4faf7;
+  border: 1px solid #cfe5db;
+  border-radius: 8px;
+  padding: 10px 12px;
+  outline: none;
 }
