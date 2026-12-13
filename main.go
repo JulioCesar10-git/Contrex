@@ -9,12 +9,11 @@ import (
 	"github.com/wailsapp/wails/v3/pkg/application"
 )
 
-
 //go:embed all:frontend/dist
 var assets embed.FS
 
 func main() {
-	// Base de datos en una ubicación fija 
+	// Base de datos en una ubicación fija
 	ruta, err := db.Ruta()
 	if err != nil {
 		log.Fatal(err)
@@ -31,6 +30,7 @@ func main() {
 	ses := NuevaSesion(store)
 	caja := NuevaCaja(store, ses)
 	inv := &Inventario{store: store, ses: ses}
+	gen := &General{store: store, ses: ses}
 
 	app := application.New(application.Options{
 		Name:        "contrex",
@@ -39,6 +39,7 @@ func main() {
 			application.NewService(ses),
 			application.NewService(caja),
 			application.NewService(inv),
+			application.NewService(gen),
 		},
 		Assets: application.AssetOptions{
 			Handler: application.AssetFileServerFS(assets),

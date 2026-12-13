@@ -46,3 +46,11 @@ CREATE TABLE IF NOT EXISTS detalle_venta (
 );
 
 CREATE INDEX IF NOT EXISTS idx_detalle_ventas ON detalle_venta (venta_id);
+
+CREATE TABLE IF NOT EXISTS tareas (
+    id        INTEGER PRIMARY KEY AUTOINCREMENT,
+    texto     TEXT NOT NULL,
+    fecha     TEXT NOT NULL, -- AAAA-MM-DD --
+    hecha     INTEGER NOT NULL DEFAULT 0,
+    creado_en TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);

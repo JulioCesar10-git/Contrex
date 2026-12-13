@@ -45,6 +45,20 @@ export interface Renglon {
     "subtotal": number;
 }
 
+export interface Resumen {
+    "ventas": number;
+    "ganancia": number;
+    "tickets": number;
+    "piezas": number;
+}
+
+export interface Tarea {
+    "id": number;
+    "texto": string;
+    "fecha": string;
+    "hecha": boolean;
+}
+
 /**
  * Ticket es el resultado de un cobro
  */
@@ -61,4 +75,11 @@ export interface Usr {
     "usuario": string;
     "rol": string;
     "activo": boolean;
+}
+
+export interface Vendido {
+    "id": number;
+    "nombre": string;
+    "piezas": number;
+    "total": number;
 }

@@ -6,6 +6,7 @@ import Inventario from "./Inventario";
 import Usuarios from "./Usuarios";
 import Login from "./Login";
 import Pronto from "./Pronto";
+import General from "./General";
 import "./App.css";
 
 const ico: Record<string, ReactNode> = {
@@ -191,7 +192,7 @@ function Admin({ usr, salir }: { usr: Usr; salir: () => void }) {
       <div className="derecha">
         <Barra titulo={titulo} usr={usr} salir={salir} alertas={bajos} />
         <main className="contenido">
-          {s === "dash" && <Pronto t="General" d="Ventas del día, ganancia, productos más vendidos y alertas de stock." />}
+          {s === "dash" && <General />}
           {s === "caja" && <CajaPant />}
           {s === "ventas" && <Pronto t="Ventas" d="Historial de tickets, detalle de cada venta y reimpresión." />}
           {s === "inv" && <Inventario />}

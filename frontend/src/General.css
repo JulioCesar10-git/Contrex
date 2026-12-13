@@ -1,0 +1,465 @@
+/* ---------- Pantalla General (dashboard del admin) ---------- */
+.gen {
+  height: 100%;
+  overflow-y: auto;
+  box-sizing: border-box;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  color: #0f3d31;
+}
+.gen button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.gi {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.gen-error {
+  background: #fde8eb;
+  border: 1px solid #f0a3ad;
+  color: #b4232f;
+  padding: 10px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+/* ---------- Tarjetas de hoy ---------- */
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+.kpi {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #fff;
+  border-radius: 16px;
+  padding: 16px 18px;
+  box-shadow: 0 2px 8px rgba(10, 80, 60, 0.06);
+}
+.kpi-ico {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: #e3f7ee;
+  color: #0b7a5c;
+}
+.kpi-ico .gi {
+  width: 22px;
+  height: 22px;
+}
+.kpi-ico.verde {
+  background: linear-gradient(135deg, #34c995, #0f9a74);
+  color: #fff;
+}
+.kpi div {
+  display: flex;
+  flex-direction: column;
+}
+.kpi small {
+  color: #4b7d6d;
+  font-size: 13px;
+}
+.kpi strong {
+  font-size: 24px;
+  font-variant-numeric: tabular-nums;
+}
+.kpi em {
+  font-style: normal;
+  color: #7a9e91;
+  font-size: 12px;
+}
+
+/* ---------- Columnas ---------- */
+.cols {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 16px;
+  min-height: 560px;
+}
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 0;
+}
+
+/* Panel de color con tarjetas blancas adentro */
+.panel {
+  background: #d9f2e6;
+  border-radius: 18px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-sizing: border-box;
+}
+.panel.col {
+  gap: 12px;
+}
+.panel h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 2px 4px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: #0b6650;
+}
+.blanca {
+  background: #fff;
+  border-radius: 14px;
+  padding: 14px;
+  box-shadow: 0 2px 6px rgba(10, 80, 60, 0.06);
+}
+.nada {
+  margin: 0;
+  color: #7a9e91;
+  font-size: 14px;
+  text-align: center;
+  padding: 10px;
+}
+
+/* ---------- Calendario ---------- */
+.cal-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.cal-top button,
+.anio button {
+  border: none;
+  background: transparent;
+  color: #0b7a5c;
+  font-size: 18px;
+  padding: 0 8px;
+  border-radius: 6px;
+}
+.cal-top button:hover,
+.anio button:hover {
+  background: #e3f7ee;
+}
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+  text-align: center;
+}
+.cal-dia {
+  font-size: 11px;
+  color: #7a9e91;
+  padding-bottom: 4px;
+}
+.cal-grid button {
+  position: relative;
+  border: none;
+  background: transparent;
+  color: #0f3d31;
+  font-size: 13px;
+  height: 30px;
+  border-radius: 50%;
+  aspect-ratio: 1;
+  justify-self: center;
+}
+.cal-grid button:hover {
+  background: #e3f7ee;
+}
+.cal-grid button.hoy {
+  color: #0b7a5c;
+  font-weight: 800;
+  box-shadow: inset 0 0 0 2px #34c995;
+}
+.cal-grid button.sel {
+  background: linear-gradient(135deg, #34c995, #0f9a74);
+  color: #fff;
+}
+.cal-grid button.punto::after {
+  content: "";
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  margin-left: -2.5px;
+  border-radius: 50%;
+  background: #f59e0b;
+}
+
+/* ---------- Gráfica de ganancias ---------- */
+.anio {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  background: #b9e8d3;
+  color: #0b6650;
+  border-radius: 999px;
+  padding: 2px 6px;
+  font-size: 12px;
+}
+.anio button {
+  font-size: 14px;
+  padding: 0 4px;
+}
+.barras {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.barras .g-total {
+  margin: 0 0 6px;
+  text-align: right;
+  color: #4b7d6d;
+  font-size: 13px;
+}
+.barras .g-total strong {
+  color: #0f3d31;
+  font-size: 15px;
+}
+.barra-mes {
+  display: grid;
+  grid-template-columns: 34px 1fr 60px;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #4b7d6d;
+}
+.barra-mes.actual {
+  color: #0b6650;
+  font-weight: 700;
+}
+.riel {
+  height: 8px;
+  background: #ecf6f1;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.riel div {
+  height: 100%;
+  min-width: 0;
+  background: linear-gradient(90deg, #34c995, #0f9a74);
+  border-radius: 999px;
+  transition: width 0.4s;
+}
+.barra-mes em {
+  font-style: normal;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Tareas ---------- */
+.tareas {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+}
+.tarea {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.t-txt {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.t-txt strong {
+  font-weight: 500;
+}
+.t-txt small {
+  color: #4b7d6d;
+  font-size: 13px;
+}
+.t-txt small.vencida {
+  color: #b4232f;
+  font-weight: 600;
+}
+.tarea.hecha strong {
+  text-decoration: line-through;
+  color: #7a9e91;
+}
+.t-ok {
+  border: 1px solid #b9e8d3;
+  background: #fff;
+  color: #0b7a5c;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.tarea.hecha .t-ok {
+  background: #e3f7ee;
+  border-color: #34c995;
+  font-weight: 600;
+}
+.t-x {
+  border: none;
+  background: transparent;
+  color: #7a9e91;
+  border-radius: 6px;
+  padding: 4px 6px;
+}
+.t-x:hover {
+  background: #fde8eb;
+  color: #b4232f;
+}
+
+.nueva {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.nueva input {
+  font: inherit;
+  font-size: 14px;
+  color: #0f3d31;
+  background: #fff;
+  border: 1px solid #b9e8d3;
+  border-radius: 999px;
+  padding: 10px 16px;
+  outline: none;
+}
+.nueva input:focus {
+  border-color: #10b981;
+}
+.nueva button {
+  font-size: 15px;
+  border: none;
+  border-radius: 999px;
+  padding: 11px;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(135deg, #34c995, #0f9a74);
+  box-shadow: 0 6px 16px rgba(15, 154, 116, 0.3);
+}
+.nueva button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* ---------- Avisos y alertas ---------- */
+.panel.aviso {
+  flex: 1;
+  min-height: 0;
+  background: #fbefc8;
+}
+.panel.aviso h3 {
+  color: #b45309;
+}
+.avisos {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+}
+.alerta {
+  padding: 10px 14px;
+}
+.a-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #6b5a2e;
+  margin-bottom: 6px;
+}
+.a-top b {
+  color: #b4232f;
+}
+.a-prod {
+  background: #fde8eb;
+  color: #8a1c27;
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 13px;
+}
+.blanca.ok {
+  color: #0b7a5c;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* ---------- Más vendidos ---------- */
+.top {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.top-fila {
+  display: grid;
+  grid-template-columns: 26px 1fr auto auto;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}
+.lugar {
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #ecf6f1;
+  color: #4b7d6d;
+  font-size: 12px;
+  font-weight: 700;
+}
+.lugar.l1 {
+  background: linear-gradient(135deg, #fcd34d, #f59e0b);
+  color: #fff;
+}
+.lugar.l2 {
+  background: #cbd5d1;
+  color: #fff;
+}
+.lugar.l3 {
+  background: #e0a577;
+  color: #fff;
+}
+.top-nom {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.top-pz {
+  color: #4b7d6d;
+  font-size: 13px;
+}
+.top-tot {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Ventana angosta: las columnas se apilan */
+@media (max-width: 1100px) {
+  .kpis {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .cols {
+    grid-template-columns: 1fr 1fr;
+  }
+}
