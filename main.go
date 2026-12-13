@@ -3,25 +3,18 @@ package main
 import (
 	"embed"
 	"log"
-	"time"
 
 	"contrex/internal/db"
 
 	"github.com/wailsapp/wails/v3/pkg/application"
 )
 
-// Mete los archivos compilados de React (frontend/dist) dentro del ejecutable.
-//
+
 //go:embed all:frontend/dist
 var assets embed.FS
 
-func init() {
-	// Evento de ejemplo de la plantilla: manda la hora cada segundo.
-	application.RegisterEvent[string]("time")
-}
-
 func main() {
-	// ← nuevo: abrir la base de datos y preparar la caja
+	// Base de datos en una ubicación fija 
 	ruta, err := db.Ruta()
 	if err != nil {
 		log.Fatal(err)
@@ -29,18 +22,23 @@ func main() {
 	log.Println("Base de datos:", ruta)
 
 	store, err := db.Abrir(ruta)
-
-	caja, err := NuevaCaja(store)
 	if err != nil {
 		log.Fatal(err)
 	}
+	defer store.Cerrar()
+
+	// Servicios que puede usar React.
+	ses := NuevaSesion(store)
+	caja := NuevaCaja(store, ses)
+	inv := &Inventario{store: store, ses: ses}
 
 	app := application.New(application.Options{
 		Name:        "contrex",
-		Description: "Punto de venta de escritorio", // ← cambiado
+		Description: "Punto de venta de escritorio",
 		Services: []application.Service{
+			application.NewService(ses),
 			application.NewService(caja),
-			application.NewService(&Inventario{store: store}),
+			application.NewService(inv),
 		},
 		Assets: application.AssetOptions{
 			Handler: application.AssetFileServerFS(assets),
@@ -51,29 +49,19 @@ func main() {
 	})
 
 	app.Window.NewWithOptions(application.WebviewWindowOptions{
-		Title:  "Contrex", // ← cambiado
-		Width:  1000,
-		Height: 618,
+		Title:  "Contrex",
+		Width:  1100,
+		Height: 700,
 		Mac: application.MacWindow{
 			InvisibleTitleBarHeight: 50,
 			Backdrop:                application.MacBackdropTranslucent,
 			TitleBar:                application.MacTitleBarHiddenInset,
 		},
-		BackgroundColour: application.NewRGB(6, 7, 15),
+		BackgroundColour: application.NewRGB(15, 17, 21),
 		URL:              "/",
 	})
 
-	go func() {
-		for {
-			now := time.Now().Format(time.RFC1123)
-			app.Event.Emit("time", now)
-			time.Sleep(time.Second)
-		}
-	}()
-
-	// ← cambiado: "=" en vez de ":=" porque err ya existe desde arriba
-	err = app.Run()
-	if err != nil {
+	if err := app.Run(); err != nil {
 		log.Fatal(err)
 	}
 }

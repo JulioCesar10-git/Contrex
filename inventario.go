@@ -8,10 +8,11 @@ import (
 	"contrex/internal/models"
 )
 
-var ErrCodigo = errors.New("Ya existe otro producto con ese codigo")
+var ErrCodigo = errors.New("ya existe otro producto con ese código")
 
 type Inventario struct {
 	store *db.Store
+	ses   *Sesion
 }
 
 type Prod struct {
@@ -22,9 +23,10 @@ type Prod struct {
 	Costo  int64  `json:"costo"`
 	Stock  int64  `json:"stock"`
 	Minimo int64  `json:"minimo"`
-	Bajo   bool   `json:"bajo"`
+	Bajo   bool   `json:"bajo"` // true si hay que resurtir
 }
 
+// aProd convierte el modelo de la base de datos al formato de React
 func aProd(p models.Producto) Prod {
 	return Prod{
 		ID: p.ID, Codigo: p.CodigoBarras, Nombre: p.Nombre,
@@ -33,6 +35,7 @@ func aProd(p models.Producto) Prod {
 	}
 }
 
+// aProds convierte una lista
 func aProds(ps []models.Producto) []Prod {
 	out := make([]Prod, 0, len(ps))
 	for _, p := range ps {
@@ -41,17 +44,23 @@ func aProds(ps []models.Producto) []Prod {
 	return out
 }
 
+// Buscar regresa los productos
 func (v *Inventario) Buscar(txt string) ([]Prod, error) {
 	ps, err := v.store.BuscarProductos(strings.TrimSpace(txt))
 	return aProds(ps), err
 }
 
+// Bajos regresa los productos que hay que resurtir
 func (v *Inventario) Bajos() ([]Prod, error) {
 	ps, err := v.store.ProductosConStockBajo()
 	return aProds(ps), err
 }
 
+// Guardar crea el producto si su ID es 0, o lo actualiza si ya existe
 func (v *Inventario) Guardar(p Prod) (Prod, error) {
+	if !v.ses.admin() {
+		return Prod{}, ErrPermiso
+	}
 	m := models.Producto{
 		ID:             p.ID,
 		CodigoBarras:   strings.TrimSpace(p.Codigo),

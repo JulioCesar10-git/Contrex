@@ -1,0 +1,168 @@
+/* ---------- Fondo claro con iconos ---------- */
+.login {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(180deg, #ffffff 0%, #d3f2e7 100%);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  text-align: left;
+}
+
+.fondo svg {
+  position: absolute;
+  fill: none;
+  stroke: #93d6bf;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.8;
+}
+
+/* ---------- Las dos tarjetas ---------- */
+.tarjetas {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/* Izquierda: logo sobre vidrio esmerilado */
+.panel-logo {
+  width: 300px;
+  height: 340px;
+  display: grid;
+  place-items: center;
+  background: rgba(240, 248, 245, 0.85);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 16px 0 0 16px;
+  box-shadow: 0 10px 30px rgba(10, 90, 70, 0.12);
+}
+
+.logo-c {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.logo-c span {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #10b981;
+}
+.logo-c span b {
+  color: #064e3b;
+}
+.logo-c small {
+  color: #4b7d6d;
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* Derecha: formulario azul */
+.panel-form {
+  position: relative;
+  z-index: 1;
+  width: 440px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 34px 32px 30px;
+  border-radius: 14px;
+  color: #fff;
+  background: linear-gradient(180deg, #4fd1a5 0%, #14a37c 50%, #0b6650 100%);
+  box-shadow: 0 20px 50px rgba(6, 80, 60, 0.35);
+}
+.panel-form h1 {
+  margin: 0;
+  text-align: center;
+  font-size: 28px;
+  font-weight: 700;
+}
+.panel-form .sub {
+  margin: -6px 0 10px;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.panel-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.92);
+}
+.panel-form input {
+  font: inherit;
+  font-size: 15px;
+  color: #fff;
+  background: #0e7f61;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  padding: 11px 18px;
+  outline: none;
+}
+.panel-form input::placeholder {
+  color: rgba(255, 255, 255, 0.55);
+}
+.panel-form input:focus {
+  border-color: #fff;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2);
+}
+
+.panel-form hr {
+  width: 100%;
+  border: none;
+  border-top: 2px dashed rgba(255, 255, 255, 0.35);
+  margin: 6px 0 2px;
+}
+
+.panel-form button[type="submit"] {
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  color: #0b7a5c;
+  background: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 12px;
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+.panel-form button[type="submit"]:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+.panel-form button[type="submit"]:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.olvide {
+  align-self: center;
+  font: inherit;
+  font-size: 14px;
+  color: #fff;
+  background: none;
+  border: none;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.panel-form .error {
+  background: rgba(190, 35, 55, 0.75);
+  border: 1px solid rgba(255, 160, 170, 0.6);
+  color: #ffe1e4;
+  padding: 9px 14px;
+  border-radius: 12px;
+  font-size: 14px;
+}
+.panel-form .nota {
+  margin: 0;
+  text-align: center;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.85);
+}

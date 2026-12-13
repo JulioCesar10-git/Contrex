@@ -9,14 +9,15 @@ import (
 	"contrex/internal/models"
 )
 
-var ErrNoUsuario = errors.New("Usuario no encontrado")
+var ErrNoUsuario = errors.New("usuario no encontrado")
 
+// CrearUsuario guarda un usuario nuevo y le asigna su ID
 func (s *Store) CrearUsuario(u *models.Usuario) error {
 	if strings.TrimSpace(u.Nombre) == "" || strings.TrimSpace(u.Usuario) == "" {
-		return errors.New("El nombre y el usuario son obligatorios")
+		return errors.New("el nombre y el usuario son obligatorios")
 	}
 	if u.Rol != models.RolAdmin && u.Rol != models.RolCajero {
-		return fmt.Errorf("Rol no valido: %q", u.Rol)
+		return fmt.Errorf("rol no válido: %q", u.Rol)
 	}
 
 	res, err := s.conn.Exec(`
@@ -24,7 +25,7 @@ func (s *Store) CrearUsuario(u *models.Usuario) error {
 		VALUES (?, ?, ?, ?)`,
 		u.Nombre, u.Usuario, u.PasswordHash, string(u.Rol))
 	if err != nil {
-		return fmt.Errorf("No se pudo guardar el usuario %q: %w", u.Usuario, err)
+		return fmt.Errorf("no se pudo guardar el usuario %q: %w", u.Usuario, err)
 	}
 	if u.ID, err = res.LastInsertId(); err != nil {
 		return err
@@ -33,7 +34,7 @@ func (s *Store) CrearUsuario(u *models.Usuario) error {
 	return nil
 }
 
-// Busa un usuario por su nombre de inicio de sesion
+// UsuarioPor busca un usuario por su nombre de inicio de sesion
 func (s *Store) UsuarioPor(usuario string) (models.Usuario, error) {
 	var u models.Usuario
 	var rol string
@@ -47,4 +48,35 @@ func (s *Store) UsuarioPor(usuario string) (models.Usuario, error) {
 	}
 	u.Rol = models.Rol(rol)
 	return u, err
+}
+
+// ContarAdmins dice cuántos administradores activos hay
+func (s *Store) ContarAdmins() (int, error) {
+	var n int
+	err := s.conn.QueryRow(
+		`SELECT COUNT(*) FROM usuarios WHERE rol = 'admin' AND activo = 1`).Scan(&n)
+	return n, err
+}
+
+// Usuarios regresa todos los usuarios, ordenados por nombre
+func (s *Store) Usuarios() ([]models.Usuario, error) {
+	filas, err := s.conn.Query(`
+		SELECT id, nombre, usuario, password_hash, rol, activo
+		FROM usuarios ORDER BY nombre`)
+	if err != nil {
+		return nil, err
+	}
+	defer filas.Close()
+
+	var us []models.Usuario
+	for filas.Next() {
+		var u models.Usuario
+		var rol string
+		if err := filas.Scan(&u.ID, &u.Nombre, &u.Usuario, &u.PasswordHash, &rol, &u.Activo); err != nil {
+			return nil, err
+		}
+		u.Rol = models.Rol(rol)
+		us = append(us, u)
+	}
+	return us, filas.Err()
 }

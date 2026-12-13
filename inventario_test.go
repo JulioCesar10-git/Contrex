@@ -15,7 +15,12 @@ func nuevoInvPrueba(t *testing.T) *Inventario {
 		t.Fatal(err)
 	}
 	t.Cleanup(func() { store.Cerrar() })
-	return &Inventario{store: store}
+
+	ses := NuevaSesion(store)
+	if _, err := ses.Configurar("Admin", "admin", "admin123"); err != nil {
+		t.Fatal(err)
+	}
+	return &Inventario{store: store, ses: ses}
 }
 
 func TestInvCrearYEditar(t *testing.T) {
@@ -29,7 +34,6 @@ func TestInvCrearYEditar(t *testing.T) {
 		t.Fatal("el producto nuevo debería tener ID")
 	}
 
-	// Editar: sube el precio y baja el stock por debajo del mínimo.
 	p.Precio = 2500
 	p.Stock = 2
 	p, err = v.Guardar(p)
@@ -59,11 +63,9 @@ func TestInvCodigoRepetido(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	// Crear otro con el mismo código.
 	if _, err := v.Guardar(Prod{Codigo: "111", Nombre: "C", Precio: 100}); !errors.Is(err, ErrCodigo) {
 		t.Errorf("crear con código repetido: se obtuvo %v", err)
 	}
-	// Editar B poniéndole el código de A.
 	b.Codigo = "111"
 	if _, err := v.Guardar(b); !errors.Is(err, ErrCodigo) {
 		t.Errorf("editar con código repetido: se obtuvo %v", err)
@@ -94,5 +96,23 @@ func TestInvValidacion(t *testing.T) {
 	}
 	if _, err := v.Guardar(Prod{Codigo: "1", Nombre: "X", Precio: -5}); err == nil {
 		t.Error("un precio negativo debería dar error")
+	}
+}
+
+func TestInvCajeroNoPuedeEditar(t *testing.T) {
+	v := nuevoInvPrueba(t)
+	if _, err := v.ses.Crear("Ana", "ana", "cajera123", "cajero"); err != nil {
+		t.Fatal(err)
+	}
+	v.ses.Salir()
+	if _, err := v.ses.Entrar("ana", "cajera123"); err != nil {
+		t.Fatal(err)
+	}
+
+	if _, err := v.Guardar(Prod{Codigo: "1", Nombre: "X", Precio: 100}); !errors.Is(err, ErrPermiso) {
+		t.Errorf("un cajero no debe poder guardar productos: %v", err)
+	}
+	if _, err := v.Buscar(""); err != nil {
+		t.Errorf("un cajero sí debe poder buscar: %v", err)
 	}
 }

@@ -53,3 +53,24 @@ func TestUsuarioDuplicado(t *testing.T) {
 		t.Error("no se deberían permitir dos usuarios con el mismo nombre de usuario")
 	}
 }
+
+func TestContarAdminsYListar(t *testing.T) {
+	s := abrirPrueba(t)
+
+	if n, err := s.ContarAdmins(); err != nil || n != 0 {
+		t.Fatalf("base nueva: n=%d err=%v", n, err)
+	}
+	s.CrearUsuario(&models.Usuario{Nombre: "Zoe", Usuario: "zoe", Rol: models.RolCajero})
+	s.CrearUsuario(&models.Usuario{Nombre: "Ana", Usuario: "ana", Rol: models.RolAdmin})
+
+	if n, _ := s.ContarAdmins(); n != 1 {
+		t.Errorf("se esperaba 1 admin, hay %d", n)
+	}
+	us, err := s.Usuarios()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(us) != 2 || us[0].Nombre != "Ana" {
+		t.Errorf("lista incorrecta (debe ir ordenada por nombre): %+v", us)
+	}
+}

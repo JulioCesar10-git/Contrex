@@ -9,14 +9,23 @@ import { Call as $Call, CancellablePromise as $CancellablePromise } from "@wails
 // @ts-ignore: Unused imports
 import * as $models from "./models.js";
 
+/**
+ * Bajos regresa los productos que hay que resurtir
+ */
 export function Bajos(): $CancellablePromise<$models.Prod[] | null> {
     return $Call.ByID(3333274596);
 }
 
+/**
+ * Buscar regresa los productos
+ */
 export function Buscar(txt: string): $CancellablePromise<$models.Prod[] | null> {
     return $Call.ByID(197430037, txt);
 }
 
+/**
+ * Guardar crea el producto si su ID es 0, o lo actualiza si ya existe
+ */
 export function Guardar(p: $models.Prod): $CancellablePromise<$models.Prod> {
     return $Call.ByID(1681104997, p);
 }

@@ -3,14 +3,17 @@
 
 import * as Caja from "./caja.js";
 import * as Inventario from "./inventario.js";
+import * as Sesion from "./sesion.js";
 export {
     Caja,
-    Inventario
+    Inventario,
+    Sesion
 };
 
 export type {
     Estado,
     Prod,
     Renglon,
-    Ticket
+    Ticket,
+    Usr
 } from "./models.js";
