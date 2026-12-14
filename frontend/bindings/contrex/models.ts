@@ -23,6 +23,18 @@ export interface Prod {
      * true si hay que resurtir
      */
     "bajo": boolean;
+    "categoria": string;
+    "marca": string;
+
+    /**
+     * AAAA-MM o "" si no caduca
+     */
+    "caducidad": string;
+
+    /**
+     * Data URL de la foto o ""
+     */
+    "imagen": string;
 }
 
 /**

@@ -19,6 +19,10 @@ CREATE TABLE IF NOT EXISTS productos (
     stock           INTEGER NOT NULL DEFAULT 0,
     stock_minimo    INTEGER NOT NULL DEFAULT 0,
     activo          INTEGER NOT NULL DEFAULT 1,
+    categoria       TEXT NOT NULL DEFAULT '',
+    marca           TEXT NOT NULL DEFAULT '',
+    caducidad       TEXT NOT NULL DEFAULT '',
+    imagen          TEXT NOT NULL DEFAULT '',
     creado_en       TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 

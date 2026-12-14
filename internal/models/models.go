@@ -16,6 +16,10 @@ type Producto struct {
 	Stock          int64
 	StockMinimo    int64
 	Activo         bool
+	Categoria      string
+	Marca          string
+	Caducidad      string
+	Imagen         string
 }
 
 // Validar revisa que el producto tenga datos correcto antes de guardarlo
@@ -28,6 +32,14 @@ func (p Producto) Validar() error {
 	}
 	if p.PrecioCentavos < 0 || p.CostoCentavos < 0 {
 		return errors.New("El stock no puede ser negativo")
+	}
+	if p.Caducidad != "" {
+		if _, err := time.Parse("2006-01", p.Caducidad); err != nil {
+			return errors.New("La caducidad debe tener el formato AAAA-MM")
+		}
+	}
+	if len(p.Imagen) > 500_000 {
+		return errors.New("La imagen es demasiado grande")
 	}
 	return nil
 }

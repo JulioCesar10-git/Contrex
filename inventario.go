@@ -16,14 +16,18 @@ type Inventario struct {
 }
 
 type Prod struct {
-	ID     int64  `json:"id"`
-	Codigo string `json:"codigo"`
-	Nombre string `json:"nombre"`
-	Precio int64  `json:"precio"`
-	Costo  int64  `json:"costo"`
-	Stock  int64  `json:"stock"`
-	Minimo int64  `json:"minimo"`
-	Bajo   bool   `json:"bajo"` // true si hay que resurtir
+	ID        int64  `json:"id"`
+	Codigo    string `json:"codigo"`
+	Nombre    string `json:"nombre"`
+	Precio    int64  `json:"precio"`
+	Costo     int64  `json:"costo"`
+	Stock     int64  `json:"stock"`
+	Minimo    int64  `json:"minimo"`
+	Bajo      bool   `json:"bajo"` // true si hay que resurtir
+	Categoria string `json:"categoria"`
+	Marca     string `json:"marca"`
+	Caducidad string `json:"caducidad"` // AAAA-MM o "" si no caduca
+	Imagen    string `json:"imagen"`    // Data URL de la foto o ""
 }
 
 // aProd convierte el modelo de la base de datos al formato de React
@@ -32,6 +36,8 @@ func aProd(p models.Producto) Prod {
 		ID: p.ID, Codigo: p.CodigoBarras, Nombre: p.Nombre,
 		Precio: p.PrecioCentavos, Costo: p.CostoCentavos,
 		Stock: p.Stock, Minimo: p.StockMinimo, Bajo: p.StockBajo(),
+		Categoria: p.Categoria, Marca: p.Marca, Caducidad: p.Caducidad,
+		Imagen: p.Imagen,
 	}
 }
 
@@ -70,6 +76,10 @@ func (v *Inventario) Guardar(p Prod) (Prod, error) {
 		Stock:          p.Stock,
 		StockMinimo:    p.Minimo,
 		Activo:         true,
+		Categoria:      strings.TrimSpace(p.Categoria),
+		Marca:          strings.TrimSpace(p.Marca),
+		Caducidad:      p.Caducidad,
+		Imagen:         p.Imagen,
 	}
 	if err := m.Validar(); err != nil {
 		return Prod{}, err

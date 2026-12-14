@@ -11,7 +11,7 @@ import (
 var ErrProductoNoEncontrado = errors.New("Producto no encontrado")
 
 const columnasProducto = `id, codigo_barras, nombre, precio_centavos, costo_centavos,
-	stock, stock_minimo, activo`
+	stock, stock_minimo, activo, categoria, marca, caducidad, imagen`
 
 type escaner interface {
 	Scan(dest ...any) error
@@ -20,7 +20,8 @@ type escaner interface {
 func escanearProducto(e escaner) (models.Producto, error) {
 	var p models.Producto
 	err := e.Scan(&p.ID, &p.CodigoBarras, &p.Nombre, &p.PrecioCentavos,
-		&p.CostoCentavos, &p.Stock, &p.StockMinimo, &p.Activo)
+		&p.CostoCentavos, &p.Stock, &p.StockMinimo, &p.Activo,
+		&p.Categoria, &p.Marca, &p.Caducidad, &p.Imagen)
 	return p, err
 }
 
@@ -30,11 +31,13 @@ func (s *Store) CrearProducto(p *models.Producto) error {
 	}
 
 	res, err := s.conn.Exec(`
-		INSERT INTO productos (codigo_barras, nombre, precio_centavos, costo_centavos, stock, stock_minimo)
-		VALUES (?, ?, ?, ?, ?, ?)`,
-		p.CodigoBarras, p.Nombre, p.PrecioCentavos, p.CostoCentavos, p.Stock, p.StockMinimo)
+		INSERT INTO productos (codigo_barras, nombre, precio_centavos, costo_centavos, stock, stock_minimo,
+					categoria, marca, caducidad, imagen)
+		VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+		p.CodigoBarras, p.Nombre, p.PrecioCentavos, p.CostoCentavos, p.Stock, p.StockMinimo,
+		p.Categoria, p.Marca, p.Caducidad, p.Imagen)
 	if err != nil {
-		return fmt.Errorf("no se pudo guardar el producto %q: %w", p.Nombre, err)
+		return fmt.Errorf("No se pudo guardar el producto %q: %w", p.Nombre, err)
 	}
 
 	id, err := res.LastInsertId()
@@ -53,12 +56,13 @@ func (s *Store) ActualizarProducto(p models.Producto) error {
 	res, err := s.conn.Exec(`
 		UPDATE productos
 		SET codigo_barras = ?, nombre = ?, precio_centavos = ?, costo_centavos = ?,
-		    stock = ?, stock_minimo = ?, activo = ?
+		    stock = ?, stock_minimo = ?, activo = ?, categoria = ?, marca = ?,
+			caducidad = ?, imagen = ?
 		WHERE id = ?`,
 		p.CodigoBarras, p.Nombre, p.PrecioCentavos, p.CostoCentavos,
-		p.Stock, p.StockMinimo, p.Activo, p.ID)
+		p.Stock, p.StockMinimo, p.Activo, p.Categoria, p.Marca, p.Caducidad, p.Imagen, p.ID)
 	if err != nil {
-		return fmt.Errorf("no se pudo actualizar el producto: %w", err)
+		return fmt.Errorf("No se pudo actualizar el producto: %w", err)
 	}
 	if filas, _ := res.RowsAffected(); filas == 0 {
 		return ErrProductoNoEncontrado
@@ -95,7 +99,7 @@ func (s *Store) BuscarProductos(texto string) ([]models.Producto, error) {
 		`SELECT `+columnasProducto+` FROM productos
 		 WHERE activo = 1 AND (nombre LIKE ? OR codigo_barras LIKE ?)
 		 ORDER BY nombre
-		 LIMIT 50`,
+		 LIMIT 1000`,
 		patron, patron)
 	if err != nil {
 		return nil, err
