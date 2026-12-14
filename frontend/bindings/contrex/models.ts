@@ -87,6 +87,36 @@ export interface Usr {
     "usuario": string;
     "rol": string;
     "activo": boolean;
+    "foto": string;
+    "telefono": string;
+    "correo": string;
+
+    /**
+     * ventas de este mes
+     */
+    "ventas": number;
+}
+
+/**
+ * UsrForm es lo que manda React al guardar desde la ventana de usuario
+ */
+export interface UsrForm {
+    /**
+     * 0 = nuevo
+     */
+    "id": number;
+    "nombre": string;
+    "usuario": string;
+    "rol": string;
+    "activo": boolean;
+    "foto": string;
+    "telefono": string;
+    "correo": string;
+
+    /**
+     * obligatoria al crear; vacía al editar = no cambiarla
+     */
+    "clave": string;
 }
 
 export interface Vendido {

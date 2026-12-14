@@ -20,5 +20,6 @@ export type {
     Tarea,
     Ticket,
     Usr,
+    UsrForm,
     Vendido
 } from "./models.js";

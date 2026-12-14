@@ -63,7 +63,7 @@ function cargar(src: string): Promise<HTMLImageElement> {
 }
 
 // Achica la foto a 320x320 (fondo blanco) para que pese poco en la base de datos
-async function achicar(f: File): Promise<string> {
+export async function achicar(f: File): Promise<string> {
   const img = await cargar(await leer(f));
 
   const lado = 320;

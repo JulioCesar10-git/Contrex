@@ -142,7 +142,7 @@ function Barra({ titulo, usr, salir, alertas }: { titulo: ReactNode; usr: Usr; s
         </span>
       )}
       <span className="avatar" title={`${usr.nombre} (${usr.rol === "admin" ? "Administrador" : "Cajero"})`}>
-        {iniciales(usr.nombre)}
+        {usr.foto ? <img src={usr.foto} alt="" /> : iniciales(usr.nombre)}
       </span>
     </header>
   );

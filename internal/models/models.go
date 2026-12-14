@@ -65,6 +65,9 @@ type Usuario struct {
 	PasswordHash string // No se guarda la contraseña en texto plano
 	Rol          Rol
 	Activo       bool
+	Foto         string // Data url, o vacio
+	Telefono     string // 10 digitos o vacio
+	Correo       string
 }
 
 // Metodo de pago

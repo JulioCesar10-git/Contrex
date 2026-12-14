@@ -22,7 +22,7 @@ export function Actual(): $CancellablePromise<$models.Usr | null> {
 }
 
 /**
- * Crea el primer administrador
+ * Configurar crea el primer administrador y entra con él
  * Solo funciona si todavía no hay ninguno
  */
 export function Configurar(nombre: string, usuario: string, clave: string): $CancellablePromise<$models.Usr> {
@@ -30,17 +30,24 @@ export function Configurar(nombre: string, usuario: string, clave: string): $Can
 }
 
 /**
- * Crear da de alta un usuario nuevo (solo admin) rol: "admin" o "cajero"
+ * Crear da de alta un usuario nuevo (solo admin)
  */
 export function Crear(nombre: string, usuario: string, clave: string, rol: string): $CancellablePromise<$models.Usr> {
     return $Call.ByID(3004258950, nombre, usuario, clave, rol);
 }
 
 /**
- * Entrar revisa usuario y contraseña y si son correctos, inicia la sesion
+ * Entrar revisa usuario y contraseña y, si son correctos, inicia la sesion
  */
 export function Entrar(usuario: string, clave: string): $CancellablePromise<$models.Usr> {
     return $Call.ByID(3602557357, usuario, clave);
+}
+
+/**
+ * Guardar crea un usuario (ID 0) o actualiza uno existente (solo admin)
+ */
+export function Guardar(f: $models.UsrForm): $CancellablePromise<$models.Usr> {
+    return $Call.ByID(1767040523, f);
 }
 
 /**
@@ -51,14 +58,14 @@ export function Inicial(): $CancellablePromise<boolean> {
 }
 
 /**
- * Salir cierra la sesión
+ * Salir cierra la sesion
  */
 export function Salir(): $CancellablePromise<void> {
     return $Call.ByID(1460524978);
 }
 
 /**
- * Usuarios lista a todos los usuarios (solo admin)
+ * Usuarios lista a todos los usuarios con sus ventas del mes (solo admin)
  */
 export function Usuarios(): $CancellablePromise<$models.Usr[] | null> {
     return $Call.ByID(2642744698);
