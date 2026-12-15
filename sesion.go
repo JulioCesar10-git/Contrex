@@ -12,13 +12,13 @@ import (
 )
 
 var (
-	ErrLogin     = errors.New("usuario o contraseña incorrectos")
-	ErrSinSesion = errors.New("inicia sesión primero")
-	ErrPermiso   = errors.New("solo el administrador puede hacer esto")
-	ErrYaHayAdm  = errors.New("ya existe un administrador")
-	ErrTuCuenta  = errors.New("no puedes desactivarte ni quitarte el rol de administrador a ti mismo")
-	ErrTelefono  = errors.New("el teléfono debe tener 10 dígitos")
-	ErrCorreo    = errors.New("el correo no parece válido")
+	ErrLogin     = errors.New("Usuario o contraseña incorrectos")
+	ErrSinSesion = errors.New("Inicia sesión primero")
+	ErrPermiso   = errors.New("Solo el administrador puede hacer esto")
+	ErrYaHayAdm  = errors.New("Ya existe un administrador")
+	ErrTuCuenta  = errors.New("No puedes desactivarte ni quitarte el rol de administrador a ti mismo")
+	ErrTelefono  = errors.New("El teléfono debe tener 10 dígitos")
+	ErrCorreo    = errors.New("El correo no parece válido")
 )
 
 // Sesion sabe quién está usando la app en este momento

@@ -31,6 +31,7 @@ func main() {
 	caja := NuevaCaja(store, ses)
 	inv := &Inventario{store: store, ses: ses}
 	gen := &General{store: store, ses: ses}
+	vts := &Ventas{store: store, ses: ses}
 
 	app := application.New(application.Options{
 		Name:        "contrex",
@@ -40,6 +41,7 @@ func main() {
 			application.NewService(caja),
 			application.NewService(inv),
 			application.NewService(gen),
+			application.NewService(vts),
 		},
 		Assets: application.AssetOptions{
 			Handler: application.AssetFileServerFS(assets),

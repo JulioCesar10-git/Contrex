@@ -5,11 +5,13 @@ import * as Caja from "./caja.js";
 import * as General from "./general.js";
 import * as Inventario from "./inventario.js";
 import * as Sesion from "./sesion.js";
+import * as Ventas from "./ventas.js";
 export {
     Caja,
     General,
     Inventario,
-    Sesion
+    Sesion,
+    Ventas
 };
 
 export type {
@@ -21,5 +23,11 @@ export type {
     Ticket,
     Usr,
     UsrForm,
+    VDetalle,
+    VLinea,
+    VMes,
+    VPeriodo,
+    VProd,
+    VTicket,
     Vendido
 } from "./models.js";

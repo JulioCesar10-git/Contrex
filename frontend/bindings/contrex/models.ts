@@ -119,6 +119,87 @@ export interface UsrForm {
     "clave": string;
 }
 
+export interface VDetalle {
+    "ticket": VTicket;
+    "pagado": number;
+    "cambio": number;
+    "lineas": VLinea[] | null;
+}
+
+export interface VLinea {
+    "nombre": string;
+    "cant": number;
+    "precio": number;
+    "subtotal": number;
+}
+
+export interface VMes {
+    /**
+     * VENTAS_DICIEMBRE_2026
+     */
+    "nombre": string;
+
+    /**
+     * 2026-12-01
+     */
+    "desde": string;
+
+    /**
+     * 2026-12-31
+     */
+    "hasta": string;
+
+    /**
+     * fecha de la última venta
+     */
+    "ultima": string;
+    "tickets": number;
+    "piezas": number;
+    "total": number;
+    "ganancia": number;
+}
+
+/**
+ * VPeriodo es todo el detalle de un reporte.
+ */
+export interface VPeriodo {
+    "nombre": string;
+    "desde": string;
+    "hasta": string;
+    "tickets": VTicket[] | null;
+    "productos": VProd[] | null;
+
+    /**
+     * sin contar cancelados
+     */
+    "nTickets": number;
+    "cancelados": number;
+    "piezas": number;
+    "total": number;
+    "ganancia": number;
+    "efectivo": number;
+    "tarjeta": number;
+}
+
+export interface VProd {
+    "id": number;
+    "nombre": string;
+    "categoria": string;
+    "piezas": number;
+    "total": number;
+    "ganancia": number;
+}
+
+export interface VTicket {
+    "id": number;
+    "fecha": string;
+    "cajero": string;
+    "metodo": string;
+    "piezas": number;
+    "total": number;
+    "cancelada": boolean;
+}
+
 export interface Vendido {
     "id": number;
     "nombre": string;

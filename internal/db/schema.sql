@@ -38,7 +38,8 @@ CREATE TABLE IF NOT EXISTS ventas (
     pagado_centavos INTEGER NOT NULL CHECK (pagado_centavos >= 0),
     cambio_centavos INTEGER NOT NULL CHECK (cambio_centavos >= 0),
     metodo_pago     TEXT    NOT NULL CHECK (metodo_pago IN ('efectivo', 'tarjeta')),
-    fecha           TEXT    NOT NULL DEFAULT CURRENT_TIMESTAMP
+    fecha           TEXT    NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    cancelada       INTEGER NOT NULL DEFAULT 0  
 );
 
 CREATE INDEX IF NOT EXISTS idx_ventas_fecha ON ventas (fecha);
