@@ -20,6 +20,7 @@ type Producto struct {
 	Marca          string
 	Caducidad      string
 	Imagen         string
+	ProveedorID    int64
 }
 
 // Validar revisa que el producto tenga datos correcto antes de guardarlo

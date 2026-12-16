@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { Inventario as api } from "../bindings/contrex";
-import type { Prod } from "../bindings/contrex/models";
+import { Inventario as api, Proveedores as provApi } from "../bindings/contrex";
+import type { Prod, Prov } from "../bindings/contrex/models";
 import { $, aCent, aPesos, msg } from "./util";
 import "./Inventario.css";
 
@@ -31,9 +31,9 @@ const sumarMeses = (am: string, n: number) => {
   const d = new Date(a, m - 1 + n, 1);
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
 };
-const aMMAAAA = (am: string) => am.split("-").reverse().join("/"); 
+const aMMAAAA = (am: string) => am.split("-").reverse().join("/");
 
-// "caducado" si ya pasó el mes; "pronto" si caduca en los proximos 2 meses
+// "caducado" si ya pasó el mes; "pronto" si caduca en los próximos 2 meses
 const estadoCad = (c: string) => {
   if (!c) return "";
   const hoy = mesActual();
@@ -42,7 +42,7 @@ const estadoCad = (c: string) => {
   return "";
 };
 
-// Lee el archivo elegido como texto "data:image/...;base64,..."
+// Lee el archivo elegido como texto
 function leer(f: File): Promise<string> {
   return new Promise((ok, mal) => {
     const r = new FileReader();
@@ -52,12 +52,13 @@ function leer(f: File): Promise<string> {
   });
 }
 
-// Carga ese texto en una imagen para poder dibujarla.
+// Carga ese texto en una imagen para poder dibujarla
 function cargar(src: string): Promise<HTMLImageElement> {
   return new Promise((ok, mal) => {
     const img = new Image();
     img.onload = () => ok(img);
-    img.onerror = () => mal(new Error("Formato no compatible"));
+    img.onerror = () =>
+      mal(new Error("formato no compatible. Guarda la imagen como PNG o JPG (las de internet a veces son AVIF o WebP)"));
     img.src = src;
   });
 }
@@ -93,11 +94,12 @@ type Form = {
   costo: string;
   stock: string;
   minimo: string;
+  proveedor: string; // ID como texto ("0" = sin proveedor)
 };
 
 const vacio: Form = {
   id: 0, codigo: "", nombre: "", categoria: "Abarrotes", marca: "", caducidad: "",
-  imagen: "", precio: "", costo: "", stock: "0", minimo: "0",
+  imagen: "", precio: "", costo: "", stock: "0", minimo: "0", proveedor: "0",
 };
 
 const aForm = (p: Prod): Form => ({
@@ -112,6 +114,7 @@ const aForm = (p: Prod): Form => ({
   costo: aPesos(p.costo),
   stock: String(p.stock),
   minimo: String(p.minimo),
+  proveedor: String(p.proveedor),
 });
 
 export default function Inventario() {
@@ -124,17 +127,22 @@ export default function Inventario() {
   const [orden, setOrden] = useState("nombre");
   const [pag, setPag] = useState(0);
   const [f, setF] = useState<Form | null>(null); // null = ventana cerrada
+  const [provs, setProvs] = useState<Prov[]>([]);
 
   const cargar = () => api.Buscar("").then((r) => setTodos(r ?? []));
 
   useEffect(() => {
     cargar();
+    provApi.Lista().then((r) => setProvs(r ?? []));
   }, []);
 
-  // Al cambiar la busqueda o un filtro, regresa a la primera pagina
+  // ID -> nombre del proveedor, para mostrarlo en las tarjetas
+  const nomProv = new Map(provs.map((p) => [p.id, p.nombre]));
+
+  // Al cambiar la búsqueda o un filtro, regresa a la primera pagina
   useEffect(() => setPag(0), [txt, cat, soloBajos, soloCad, orden]);
 
-  // ---- Filtrar y ordenar aqui mismo (los productos ya están en memoria) ----
+  // ---- Filtrar y ordenar aquí mismo (los productos ya están en memoria) ----
   const t = txt.trim().toLowerCase();
   const lista = todos
     .filter((p) => !t || `${p.nombre} ${p.codigo} ${p.marca}`.toLowerCase().includes(t))
@@ -239,6 +247,7 @@ export default function Inventario() {
                 </div>
                 <h3>{p.nombre}</h3>
                 {p.marca && <small className="pv-marca">{p.marca}</small>}
+                {p.proveedor > 0 && <small className="pv-marca">🚚 {nomProv.get(p.proveedor)}</small>}
                 <small>
                   En almacén: <b className={p.bajo ? "rojo" : ""}>{p.stock} pz</b>
                 </small>
@@ -277,6 +286,7 @@ export default function Inventario() {
       {f && (
         <Ventana
           inicial={f}
+          provs={provs}
           cerrar={() => setF(null)}
           guardado={() => {
             setF(null);
@@ -299,12 +309,22 @@ function SinFoto() {
 }
 
 // ---------- Ventana para añadir o editar ----------
-function Ventana({ inicial, cerrar, guardado }: { inicial: Form; cerrar: () => void; guardado: () => void }) {
+function Ventana({
+  inicial,
+  provs,
+  cerrar,
+  guardado,
+}: {
+  inicial: Form;
+  provs: Prov[];
+  cerrar: () => void;
+  guardado: () => void;
+}) {
   const [f, setF] = useState<Form>(inicial);
   const [err, setErr] = useState("");
   const nuevo = f.id === 0;
 
-  // Esc cierra la ventana.
+  // Esc cierra la ventana
   useEffect(() => {
     const tecla = (e: KeyboardEvent) => e.key === "Escape" && cerrar();
     window.addEventListener("keydown", tecla);
@@ -345,6 +365,7 @@ function Ventana({ inicial, cerrar, guardado }: { inicial: Form; cerrar: () => v
         costo: aCent(f.costo),
         stock: parseInt(f.stock, 10) || 0,
         minimo: parseInt(f.minimo, 10) || 0,
+        proveedor: Number(f.proveedor),
         bajo: false, 
       });
       guardado();
@@ -410,6 +431,17 @@ function Ventana({ inicial, cerrar, guardado }: { inicial: Form; cerrar: () => v
                 Caducidad <small>(vacío = no caduca)</small>
               </span>
               <input type="month" value={f.caducidad} onChange={campo("caducidad")} />
+            </label>
+            <label className="ancho">
+              Proveedor
+              <select value={f.proveedor} onChange={campo("proveedor")}>
+                <option value="0">Sin proveedor</option>
+                {provs.map((p) => (
+                  <option key={p.id} value={p.id}>
+                    {p.nombre}
+                  </option>
+                ))}
+              </select>
             </label>
           </div>
         </div>

@@ -28,6 +28,7 @@ type Prod struct {
 	Marca     string `json:"marca"`
 	Caducidad string `json:"caducidad"` // AAAA-MM o "" si no caduca
 	Imagen    string `json:"imagen"`    // Data URL de la foto o ""
+	Proveedor int64  `json:"proveedor"`
 }
 
 // aProd convierte el modelo de la base de datos al formato de React
@@ -37,7 +38,7 @@ func aProd(p models.Producto) Prod {
 		Precio: p.PrecioCentavos, Costo: p.CostoCentavos,
 		Stock: p.Stock, Minimo: p.StockMinimo, Bajo: p.StockBajo(),
 		Categoria: p.Categoria, Marca: p.Marca, Caducidad: p.Caducidad,
-		Imagen: p.Imagen,
+		Imagen: p.Imagen, Proveedor: p.ProveedorID,
 	}
 }
 
@@ -80,6 +81,7 @@ func (v *Inventario) Guardar(p Prod) (Prod, error) {
 		Marca:          strings.TrimSpace(p.Marca),
 		Caducidad:      p.Caducidad,
 		Imagen:         p.Imagen,
+		ProveedorID:    p.Proveedor,
 	}
 	if err := m.Validar(); err != nil {
 		return Prod{}, err

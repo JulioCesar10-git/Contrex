@@ -26,6 +26,7 @@ CREATE TABLE IF NOT EXISTS productos (
     marca           TEXT    NOT NULL DEFAULT '',
     caducidad       TEXT    NOT NULL DEFAULT '',
     imagen          TEXT    NOT NULL DEFAULT '',
+    proveedor_id    INTEGER REFERENCES proveedores (id),
     creado_en       TEXT    NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
@@ -63,3 +64,16 @@ CREATE TABLE IF NOT EXISTS tareas (
     creado_en TEXT    NOT     NULL DEFAULT CURRENT_TIMESTAMP
 );
 
+CREATE TABLE IF NOT EXISTS proveedores (
+    id        INTEGER PRIMARY KEY AUTOINCREMENT,
+    nombre    TEXT    NOT NULL,
+    tipo      TEXT    NOT NULL DEFAULT '',
+    telefono  TEXT    NOT NULL DEFAULT '',
+    correo    TEXT    NOT NULL DEFAULT '',
+    cp        TEXT    NOT NULL DEFAULT '',
+    estado    TEXT    NOT NULL DEFAULT '',
+    colonia   TEXT    NOT NULL DEFAULT '',
+    calle     TEXT    NOT NULL DEFAULT '',
+    numero    TEXT    NOT NULL DEFAULT '',
+    creado_en TEXT    NOT NULL DEFAULT CURRENT_TIMESTAMP
+);

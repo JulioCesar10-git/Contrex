@@ -4,19 +4,23 @@
 import * as Caja from "./caja.js";
 import * as General from "./general.js";
 import * as Inventario from "./inventario.js";
+import * as Proveedores from "./proveedores.js";
 import * as Sesion from "./sesion.js";
 import * as Ventas from "./ventas.js";
 export {
     Caja,
     General,
     Inventario,
+    Proveedores,
     Sesion,
     Ventas
 };
 
 export type {
+    CPInfo,
     Estado,
     Prod,
+    Prov,
     Renglon,
     Resumen,
     Tarea,
