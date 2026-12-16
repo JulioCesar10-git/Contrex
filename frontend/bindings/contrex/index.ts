@@ -5,6 +5,7 @@ import * as Caja from "./caja.js";
 import * as General from "./general.js";
 import * as Inventario from "./inventario.js";
 import * as Proveedores from "./proveedores.js";
+import * as Reportes from "./reportes.js";
 import * as Sesion from "./sesion.js";
 import * as Ventas from "./ventas.js";
 export {
@@ -12,6 +13,7 @@ export {
     General,
     Inventario,
     Proveedores,
+    Reportes,
     Sesion,
     Ventas
 };
@@ -21,6 +23,14 @@ export type {
     Estado,
     Prod,
     Prov,
+    RAnalisis,
+    RCorte,
+    RCorteForm,
+    RDia,
+    RDormido,
+    RGrupo,
+    RHora,
+    RMov,
     Renglon,
     Resumen,
     Tarea,

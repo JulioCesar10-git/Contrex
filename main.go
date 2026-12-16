@@ -33,6 +33,7 @@ func main() {
 	gen := &General{store: store, ses: ses}
 	vts := &Ventas{store: store, ses: ses}
 	prv := &Proveedores{store: store, ses: ses}
+	rep := &Reportes{store: store, ses: ses}
 
 	app := application.New(application.Options{
 		Name:        "contrex",
@@ -44,6 +45,7 @@ func main() {
 			application.NewService(gen),
 			application.NewService(vts),
 			application.NewService(prv),
+			application.NewService(rep),
 		},
 		Assets: application.AssetOptions{
 			Handler: application.AssetFileServerFS(assets),

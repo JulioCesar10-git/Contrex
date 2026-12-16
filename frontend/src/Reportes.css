@@ -1,0 +1,597 @@
+/* ---------- Seccion Reportes ----------
+
+/* Pestañas Análisis / Corte de caja */
+.rp-top {
+  display: flex;
+}
+.rp-tabs {
+  display: flex;
+  gap: 4px;
+  background: #d9f2e6;
+  border-radius: 999px;
+  padding: 4px;
+}
+.rp-tabs button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: none;
+  background: none;
+  border-radius: 999px;
+  padding: 9px 20px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #24584a;
+}
+.rp-tabs button svg {
+  width: 17px;
+  height: 17px;
+}
+.rp-tabs button.on {
+  color: #fff;
+  background: linear-gradient(135deg, #34c995, #0f9a74);
+  box-shadow: 0 6px 16px rgba(15, 154, 116, 0.3);
+}
+
+/* Barra de periodo */
+.rp-barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.rp-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.rp-barra .vt-rango {
+  margin-left: auto;
+}
+.rp-barra .pv-btn {
+  height: 40px;
+}
+.rp-barra .pv-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* Panel verde claro con todo adentro */
+.rp-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: #d9f2e6;
+  border-radius: 20px;
+  padding: 18px;
+}
+.rp-kpis {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+}
+.rp-verde {
+  color: #0b8a63;
+}
+.rp-rojo {
+  color: #b4232f;
+}
+.rp-ambar {
+  color: #b45309;
+}
+.rp-vacio {
+  background: #fff;
+  border-radius: 16px;
+  padding: 40px;
+  text-align: center;
+  color: #4b7d6d;
+}
+
+/* Tarjetas */
+.rp-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+.rp-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  box-shadow: 0 2px 6px rgba(10, 80, 60, 0.06);
+}
+.rp-card.ancha {
+  grid-column: span 3;
+}
+.rp-card.media {
+  grid-column: span 2;
+}
+.rp-card header {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+.rp-card h3 {
+  margin: 0;
+  font-size: 15px;
+  color: #0b6650;
+}
+.rp-nota {
+  margin: 0 0 0 auto;
+  font-size: 13px;
+  color: #4b7d6d;
+}
+.rp-nota b {
+  color: #0f3d31;
+}
+.rp-link {
+  margin-left: auto;
+  border: none;
+  background: none;
+  color: #0b8a63;
+  font-size: 13px;
+  font-weight: 600;
+}
+.rp-link:disabled {
+  opacity: 0.4;
+}
+
+/* Gráficas de columnas (días y horas), hechas solo con CSS */
+.rp-dias,
+.rp-horas {
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+  height: 150px;
+  padding-top: 4px;
+  border-bottom: 2px solid #e3f2eb;
+}
+.rp-horas {
+  gap: 2px;
+  height: 120px;
+}
+.rp-col {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 4px;
+}
+.rp-col i {
+  width: 100%;
+  max-width: 42px;
+  border-radius: 6px 6px 2px 2px;
+  background: #a7e6cc;
+  transition: background 0.15s;
+}
+.rp-col:hover i {
+  background: #34c995;
+}
+.rp-col i.top {
+  background: linear-gradient(180deg, #34c995, #0f9a74);
+}
+.rp-col span {
+  height: 14px;
+  font-size: 11px;
+  color: #7a9e91;
+  white-space: nowrap;
+}
+
+/* Efectivo vs tarjeta */
+.rp-pago {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+}
+.rp-split {
+  display: flex;
+  height: 22px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: #eef7f3;
+}
+.rp-split i.efe,
+.rp-leyenda .pt.efe {
+  background: #10b981;
+}
+.rp-split i.tar,
+.rp-leyenda .pt.tar {
+  background: #0e7490;
+}
+.rp-leyenda {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+}
+.rp-leyenda div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.rp-leyenda .pt {
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
+}
+.rp-leyenda b {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+.rp-leyenda em {
+  width: 40px;
+  text-align: right;
+  font-style: normal;
+  color: #7a9e91;
+}
+
+/* Barras horizontales (categorías) */
+.rp-barras {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.rp-hbar {
+  display: grid;
+  grid-template-columns: 82px 1fr auto 36px;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+.rp-hbar .n {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.rp-hbar .b {
+  height: 10px;
+  border-radius: 999px;
+  background: #eef7f3;
+  overflow: hidden;
+}
+.rp-hbar .b i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #6ee7b7, #10b981);
+}
+.rp-hbar b {
+  font-variant-numeric: tabular-nums;
+}
+.rp-hbar em {
+  font-style: normal;
+  color: #7a9e91;
+  text-align: right;
+}
+
+/* Cajeros */
+.rp-cajeros,
+.rp-dorm {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.rp-dorm {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+}
+.rp-caj,
+.rp-zz {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #f4faf7;
+  border-radius: 12px;
+  padding: 8px 12px;
+  font-size: 14px;
+}
+.rp-caj div,
+.rp-zz div {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.rp-caj small,
+.rp-zz small {
+  font-size: 12px;
+  color: #7a9e91;
+}
+.rp-caj strong,
+.rp-zz strong {
+  font-variant-numeric: tabular-nums;
+}
+.rp-pos {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: #0b6650;
+  background: #d6f3e7;
+}
+.rp-pos.p0 {
+  color: #fff;
+  background: linear-gradient(135deg, #34c995, #0f9a74);
+}
+.rp-zz {
+  background: #fff8eb;
+}
+.rp-zz .zz {
+  font-size: 12px;
+  font-weight: 700;
+  color: #b45309;
+  background: #fde9c6;
+  border-radius: 8px;
+  padding: 4px 6px;
+}
+.rp-zz strong {
+  color: #b45309;
+}
+
+/* ================= Corte de caja ================= */
+.rc {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 14px;
+}
+.rc-datos label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  color: #4b7d6d;
+}
+.rc-datos select,
+.rc-datos input,
+.rc-datos textarea {
+  font: inherit;
+  font-size: 14px;
+  color: #0f3d31;
+  background: #f4faf7;
+  border: 1px solid #cfe5db;
+  border-radius: 10px;
+  padding: 8px 12px;
+  outline: none;
+}
+.rc-datos select:focus,
+.rc-datos input:focus,
+.rc-datos textarea:focus {
+  border-color: #10b981;
+}
+.rc-datos textarea {
+  resize: none;
+  height: 54px;
+}
+.rc-dos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.rc-mov {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.rc-mov div {
+  display: flex;
+  flex-direction: column;
+  background: #f4faf7;
+  border-radius: 10px;
+  padding: 8px 10px;
+}
+.rc-mov small {
+  font-size: 11px;
+  color: #7a9e91;
+}
+.rc-mov b {
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+.rc-esperado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 2px dashed #9fdcc4;
+  border-radius: 12px;
+  padding: 10px 14px;
+}
+.rc-esperado small {
+  font-size: 14px;
+  color: #24584a;
+}
+.rc-esperado em {
+  font-style: normal;
+  color: #7a9e91;
+}
+.rc-esperado strong {
+  font-size: 22px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Resultado: cuadra / falta / sobra */
+.rc-res {
+  border-radius: 12px;
+  padding: 12px 14px;
+  text-align: center;
+  font-size: 17px;
+  font-weight: 600;
+}
+.rc-res.nada {
+  background: #f4faf7;
+  color: #7a9e91;
+  font-weight: 500;
+  font-size: 14px;
+}
+.rc-res.cuadra,
+.rc-pill.cuadra {
+  background: #d6f3e7;
+  color: #0b6650;
+}
+.rc-res.falta,
+.rc-pill.falta {
+  background: #fde8eb;
+  color: #b4232f;
+}
+.rc-res.sobra,
+.rc-pill.sobra {
+  background: #fef3dc;
+  color: #b45309;
+}
+.rc-guardar {
+  height: 42px;
+  justify-content: center;
+}
+.rc-guardar:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* Contador de billetes y monedas */
+.rc-filas {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.rc-fila {
+  display: grid;
+  grid-template-columns: 70px 30px 64px 30px 1fr;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+}
+.rc-den {
+  height: 28px;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 13px;
+  border-radius: 6px;
+  color: #fff;
+}
+/* Colores parecidos a los billetes mexicanos */
+.rc-den.d100000 { background: #8a6d3b; }
+.rc-den.d50000 { background: #2f6fb0; }
+.rc-den.d20000 { background: #3d8b4a; }
+.rc-den.d10000 { background: #b8456b; }
+.rc-den.d5000 { background: #8a4fa8; }
+.rc-den.d2000 { background: #2b8a9a; }
+.rc-den.m {
+  width: 28px;
+  justify-self: center;
+  border-radius: 50%;
+  font-size: 10px;
+  color: #5b4a1f;
+  background: radial-gradient(circle at 35% 35%, #f7e7b0, #c9a94f);
+}
+.rc-fila button {
+  height: 28px;
+  border: 1px solid #cfe5db;
+  background: #f4faf7;
+  color: #0b6650;
+  border-radius: 8px;
+  font-size: 16px;
+  line-height: 1;
+}
+.rc-fila button:hover {
+  background: #d6f3e7;
+}
+.rc-fila input {
+  width: 100%;
+  box-sizing: border-box;
+  height: 28px;
+  text-align: center;
+  font: inherit;
+  font-size: 14px;
+  color: #0f3d31;
+  border: 1px solid #cfe5db;
+  border-radius: 8px;
+  outline: none;
+}
+.rc-fila input:focus {
+  border-color: #10b981;
+}
+.rc-fila b {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: #24584a;
+}
+.rc-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  border-radius: 12px;
+  padding: 10px 14px;
+  color: #fff;
+  background: linear-gradient(135deg, #34c995, #0f9a74);
+}
+.rc-total strong {
+  font-size: 22px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Historial */
+.rc-hist {
+  display: flex;
+  flex-direction: column;
+  font-size: 14px;
+}
+.rc-h {
+  display: grid;
+  grid-template-columns: 95px 1.3fr 70px 1fr 1fr 110px 1.6fr;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 6px;
+  border-bottom: 1px solid #eef7f3;
+}
+.rc-h:last-child {
+  border-bottom: none;
+}
+.rc-h.enc {
+  font-size: 12px;
+  font-weight: 600;
+  color: #4b7d6d;
+}
+.rc-h .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.rc-h span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.rc-pill {
+  display: inline-block;
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+
+@media (max-width: 1100px) {
+  .rp-kpis {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .rp-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .rp-card.ancha,
+  .rp-card.media {
+    grid-column: span 2;
+  }
+  .rc {
+    grid-template-columns: 1fr;
+  }
+}

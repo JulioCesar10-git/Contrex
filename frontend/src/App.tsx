@@ -9,6 +9,7 @@ import Pronto from "./Pronto";
 import General from "./General";
 import Ventas from "./Ventas";
 import Proveedores from "./Proveedores";
+import Reportes from "./Reportes";
 import "./App.css";
 
 const ico: Record<string, ReactNode> = {
@@ -199,7 +200,7 @@ function Admin({ usr, salir }: { usr: Usr; salir: () => void }) {
           {s === "ventas" && <Ventas />}
           {s === "inv" && <Inventario />}
           {s === "prov" && <Proveedores />}
-          {s === "rep" && <Pronto t="Reportes" d="Corte de caja, ventas por periodo y por cajero, exportar a Excel." />}
+          {s === "rep" && <Reportes />}
           {s === "usr" && <Usuarios />}
           {s === "ajustes" && <Pronto t="Ajustes" d="Datos del negocio para el ticket, impresora y respaldo de la base de datos." />}
         </main>

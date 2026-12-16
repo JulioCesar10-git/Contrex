@@ -77,3 +77,19 @@ CREATE TABLE IF NOT EXISTS proveedores (
     numero    TEXT    NOT NULL DEFAULT '',
     creado_en TEXT    NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
+
+CREATE TABLE IF NOT EXISTS cortes (
+    id         INTEGER PRIMARY KEY AUTOINCREMENT,
+    usuario_id INTEGER NOT NULL REFERENCES usuarios (id),
+    fecha      TEXT    NOT NULL,                          
+    fondo      INTEGER NOT NULL DEFAULT 0,
+    efectivo   INTEGER NOT NULL DEFAULT 0,
+    tarjeta    INTEGER NOT NULL DEFAULT 0,
+    tickets    INTEGER NOT NULL DEFAULT 0,
+    contado    INTEGER NOT NULL DEFAULT 0,
+    diferencia INTEGER NOT NULL DEFAULT 0,                
+    notas      TEXT    NOT NULL DEFAULT '',
+    hecho_por  INTEGER NOT NULL REFERENCES usuarios (id),
+    creado_en  TEXT    NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE (usuario_id, fecha)                          
+);

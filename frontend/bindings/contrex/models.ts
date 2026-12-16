@@ -71,6 +71,88 @@ export interface Prov {
 }
 
 /**
+ * Lo que muestra la pestaña de analisis
+ */
+export interface RAnalisis {
+    "nombre": string;
+    "desde": string;
+    "hasta": string;
+    "total": number;
+    "ganancia": number;
+    "tickets": number;
+    "piezas": number;
+    "efectivo": number;
+    "tarjeta": number;
+    "dias": RDia[] | null;
+    "horas": RHora[] | null;
+    "categorias": RGrupo[] | null;
+    "cajeros": RGrupo[] | null;
+    "dormidos": RDormido[] | null;
+}
+
+export interface RCorte {
+    "id": number;
+    "cajero": string;
+    "fecha": string;
+    "fondo": number;
+    "efectivo": number;
+    "tarjeta": number;
+    "tickets": number;
+    "contado": number;
+    "diferencia": number;
+    "notas": string;
+}
+
+/**
+ * Lo que manda React para guardar un corte
+ */
+export interface RCorteForm {
+    "usuarioId": number;
+    "fecha": string;
+    "fondo": number;
+    "contado": number;
+    "notas": string;
+}
+
+export interface RDia {
+    "dia": string;
+    "tickets": number;
+    "total": number;
+    "ganancia": number;
+}
+
+export interface RDormido {
+    "nombre": string;
+    "categoria": string;
+    "stock": number;
+    "valor": number;
+}
+
+export interface RGrupo {
+    "nombre": string;
+    "tickets": number;
+    "piezas": number;
+    "total": number;
+    "ganancia": number;
+}
+
+export interface RHora {
+    "hora": number;
+    "tickets": number;
+    "total": number;
+}
+
+/**
+ * Lo que vendio un cajero en un día
+ */
+export interface RMov {
+    "tickets": number;
+    "efectivo": number;
+    "tarjeta": number;
+    "cancelados": number;
+}
+
+/**
  * Renglon es una fila de la tabla del carrito
  */
 export interface Renglon {
