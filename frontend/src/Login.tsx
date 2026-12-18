@@ -108,6 +108,7 @@ export default function Login({ onEntrar }: { onEntrar: (u: Usr) => void }) {
   const [usuario, setUsuario] = useState("");
   const [clave, setClave] = useState("");
   const [clave2, setClave2] = useState("");
+  const [ver, setVer] = useState(false)
   const [err, setErr] = useState("");
   const [nota, setNota] = useState("");
   const [cargando, setCargando] = useState(false);
@@ -163,18 +164,32 @@ export default function Login({ onEntrar }: { onEntrar: (u: Usr) => void }) {
             </label>
             <label>
               Contraseña
-              <input
-                type="password"
-                value={clave}
-                onChange={(e) => setClave(e.target.value)}
-                placeholder="Ingresa tu contraseña"
-              />
+              <div className="lg-clave">
+                <input
+                  type={ver ? "text" : "password"}
+                  value={clave}
+                  onChange={(e) => setClave(e.target.value)}
+                  placeholder="Ingresa tu contraseña"
+                />
+                <button
+                  type="button"
+                  className="lg-ojo"
+                  onClick={() => setVer(!ver)}
+                  title={ver ? "Ocultar contraseña" : "Ver contraseña"}
+                >
+                  <svg viewBox="0 0 24 24">
+                    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" />
+                    <circle cx="12" cy="12" r="3" />
+                    {ver && <path d="M4 4l16 16" />}
+                  </svg>
+                </button>
+              </div>
             </label>
             {ini && (
               <label>
                 Repite la contraseña
                 <input
-                  type="password"
+                  type={ver ? "text": "password"}
                   value={clave2}
                   onChange={(e) => setClave2(e.target.value)}
                   placeholder="Mínimo 6 caracteres"

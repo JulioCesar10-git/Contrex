@@ -500,6 +500,7 @@
 }
 .vt-botones button {
   flex: 1;
+  justify-content: center;
 }
 .vt-btn-rojo {
   border: none;

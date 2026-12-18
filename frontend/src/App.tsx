@@ -130,11 +130,12 @@ export default function App() {
 
 // ---------- Barra de arriba ----------
 function Barra({ titulo, usr, salir, alertas }: { titulo: ReactNode; usr: Usr; salir: () => void; alertas?: number }) {
+  const [preg, setPreg] = useState(false);
   return (
     <header className="barra">
       <h1>{titulo}</h1>
 
-      <button className="btn-salir" onClick={salir}>
+        <button className="btn-salir" onClick={() => setPreg(true)}>
         <Ico n="salir" />
         Salir
       </button>
@@ -147,6 +148,28 @@ function Barra({ titulo, usr, salir, alertas }: { titulo: ReactNode; usr: Usr; s
       <span className="avatar" title={`${usr.nombre} (${usr.rol === "admin" ? "Administrador" : "Cajero"})`}>
         {usr.foto ? <img src={usr.foto} alt="" /> : iniciales(usr.nombre)}
       </span>
+
+      {preg && (
+        <div className="pv-fondo" onMouseDown={(e) => e.target === e.currentTarget && setPreg(false)}>
+          <div className="vt-confirmar">
+            <h3>¿Cerrar sesión?</h3>
+            <p>
+              Vas a salir como <b>{usr.nombre}</b>.
+              <br />
+              Si hay una venta sin cobrar en la caja, se va a cancelar.
+            </p>
+            <div className="vt-botones">
+              <button className="pv-cancelar" autoFocus onClick={() => setPreg(false)}>
+                No, quedarme
+              </button>
+              <button className="pv-btn" onClick={salir}>
+                Sí, cerrar sesión
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
     </header>
   );
 }

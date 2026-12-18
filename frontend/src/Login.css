@@ -120,6 +120,44 @@
   box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2);
 }
 
+.lg-clave {
+  position: relative;
+  display: flex;
+}
+.lg-clave input {
+  flex: 1;
+  min-width: 0;
+  padding-right: 50px;
+}
+.lg-ojo {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  color: rgba(255, 255, 255, 0.7);
+  cursor: pointer;
+}
+.lg-ojo:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.12);
+}
+.lg-ojo svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 .panel-form hr {
   width: 100%;
   border: none;
