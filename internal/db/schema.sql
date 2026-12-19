@@ -93,3 +93,8 @@ CREATE TABLE IF NOT EXISTS cortes (
     creado_en  TEXT    NOT NULL DEFAULT CURRENT_TIMESTAMP,
     UNIQUE (usuario_id, fecha)                          
 );
+
+CREATE TABLE IF NOT EXISTS ajustes (
+    clave TEXT PRIMARY KEY,
+    valor TEXT NOT NULL DEFAULT ''
+);

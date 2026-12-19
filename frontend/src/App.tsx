@@ -5,11 +5,11 @@ import CajaPant from "./Caja";
 import Inventario from "./Inventario";
 import Usuarios from "./Usuarios";
 import Login from "./Login";
-import Pronto from "./Pronto";
 import General from "./General";
 import Ventas from "./Ventas";
 import Proveedores from "./Proveedores";
 import Reportes from "./Reportes";
+import Ajustes from "./Ajustes";
 import "./App.css";
 
 const ico: Record<string, ReactNode> = {
@@ -225,7 +225,7 @@ function Admin({ usr, salir }: { usr: Usr; salir: () => void }) {
           {s === "prov" && <Proveedores />}
           {s === "rep" && <Reportes />}
           {s === "usr" && <Usuarios />}
-          {s === "ajustes" && <Pronto t="Ajustes" d="Datos del negocio para el ticket, impresora y respaldo de la base de datos." />}
+          {s === "ajustes" && <Ajustes />}
         </main>
       </div>
     </div>
