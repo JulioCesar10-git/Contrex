@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Caja as api, Inventario as inv } from "../bindings/contrex";
 import type { Estado, Prod, Ticket } from "../bindings/contrex/models";
 import { $, msg } from "./util";
+import Turno from "./Turno";
 import "./Caja.css";
 
 type Metodo = "efectivo" | "tarjeta";
@@ -145,6 +146,7 @@ export default function Caja() {
             onKeyDown={teclas}
             placeholder="Escanea el código o escribe el nombre del producto"
           />
+          <Turno act={tk?.id ?? 0} onListo={() => scan.current?.focus()} />
           {sug.length > 0 && (
             <ul className="sug">
               {sug.map((p, i) => (

@@ -124,6 +124,8 @@ export interface RCorte {
     "contado": number;
     "diferencia": number;
     "notas": string;
+    "entradas": number;
+    "salidas": number;
 }
 
 /**
@@ -173,6 +175,30 @@ export interface RMov {
     "efectivo": number;
     "tarjeta": number;
     "cancelados": number;
+    "entradas": number;
+    "salidas": number;
+    "abrio": string;
+    "fondo": number;
+    "movs": RMovCaja[] | null;
+}
+
+export interface RMovCaja {
+    "id": number;
+    "hora": string;
+    "tipo": string;
+    "monto": number;
+    "motivo": string;
+}
+
+export interface RTurno {
+    "abierta": boolean;
+    "hora": string;
+    "fondo": number;
+    "ventas": number;
+    "entradas": number;
+    "salidas": number;
+    "enCaja": number;
+    "movs": RMovCaja[] | null;
 }
 
 /**

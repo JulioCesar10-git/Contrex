@@ -67,10 +67,15 @@ type RAnalisis struct {
 
 // Lo que vendio un cajero en un día
 type RMov struct {
-	Tickets    int64 `json:"tickets"`
-	Efectivo   int64 `json:"efectivo"`
-	Tarjeta    int64 `json:"tarjeta"`
-	Cancelados int64 `json:"cancelados"`
+	Tickets    int64      `json:"tickets"`
+	Efectivo   int64      `json:"efectivo"`
+	Tarjeta    int64      `json:"tarjeta"`
+	Cancelados int64      `json:"cancelados"`
+	Entradas   int64      `json:"entradas"`
+	Salidas    int64      `json:"salidas"`
+	Abrio      string     `json:"abrio"`
+	Fondo      int64      `json:"fondo"`
+	Movs       []RMovCaja `json:"movs"`
 }
 
 // Lo que manda React para guardar un corte
@@ -93,6 +98,8 @@ type RCorte struct {
 	Contado    int64  `json:"contado"`
 	Diferencia int64  `json:"diferencia"`
 	Notas      string `json:"notas"`
+	Entradas   int64  `json:"entradas"`
+	Salidas    int64  `json:"salidas"`
 }
 
 // ---- Analisis ----
@@ -195,7 +202,24 @@ func (r *Reportes) Movimientos(usuarioID int64, dia string) (RMov, error) {
 		return RMov{}, ErrRango
 	}
 	m, err := r.store.MovimientosDia(usuarioID, dia)
-	return RMov(m), err
+	if err != nil {
+		return RMov{}, err
+	}
+	out := RMov{Tickets: m.Tickets, Efectivo: m.Efectivo, Tarjeta: m.Tarjeta, Cancelados: m.Cancelados,
+		Entradas: m.Entradas, Salidas: m.Salidas, Movs: []RMovCaja{}}
+
+	ap, err := r.store.AperturaDe(usuarioID, dia)
+	if err != nil {
+		return out, err
+	}
+	if ap != nil {
+		out.Abrio, out.Fondo = ap.Hora, ap.Fondo
+	}
+	ms, err := r.store.MovsCaja(usuarioID, dia)
+	for _, x := range ms {
+		out.Movs = append(out.Movs, RMovCaja{ID: x.ID, Hora: x.Fecha[11:16], Tipo: x.Tipo, Monto: x.Monto, Motivo: x.Motivo})
+	}
+	return out, err
 }
 
 // GuardarCorte registra el corte
@@ -229,7 +253,8 @@ func (r *Reportes) Cortes() ([]RCorte, error) {
 
 func aRCorte(c db.Corte) RCorte {
 	return RCorte{ID: c.ID, Cajero: c.Cajero, Fecha: c.Fecha, Fondo: c.Fondo, Efectivo: c.Efectivo,
-		Tarjeta: c.Tarjeta, Tickets: c.Tickets, Contado: c.Contado, Diferencia: c.Diferencia, Notas: c.Notas}
+		Tarjeta: c.Tarjeta, Entradas: c.Entradas, Salidas: c.Salidas, Tickets: c.Tickets,
+		Contado: c.Contado, Diferencia: c.Diferencia, Notas: c.Notas}
 }
 
 // ---- Exportacion ----

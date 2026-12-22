@@ -1,4 +1,4 @@
-/* ---------- Seccion Reportes ----------
+/* ---------- Sección Reportes ----------
 
 /* Pestañas Análisis / Corte de caja */
 .rp-top {
@@ -379,7 +379,7 @@
 }
 .rc-mov {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 8px;
 }
 .rc-mov div {
@@ -416,6 +416,52 @@
 .rc-esperado strong {
   font-size: 22px;
   font-variant-numeric: tabular-nums;
+}
+
+/* Fondo tomado de la apertura de caja */
+.rc-abrio {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #0f3d31;
+  background: #e6f7ef;
+  border-radius: 10px;
+  padding: 8px 12px;
+}
+.rc-abrio small,
+.rc-sin {
+  font-size: 12px;
+  font-weight: 400;
+  color: #7a9e91;
+}
+.rc-sin {
+  color: #b45309;
+}
+
+/* Entradas y salidas del día */
+.rc-movs {
+  display: flex;
+  flex-direction: column;
+  font-size: 13px;
+  background: #f4faf7;
+  border-radius: 10px;
+  padding: 4px 10px;
+}
+.rc-movs div {
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  gap: 8px;
+  padding: 4px 0;
+}
+.rc-movs span:first-child {
+  color: #7a9e91;
+}
+.rc-movs .mo {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 /* Resultado: cuadra / falta / sobra */

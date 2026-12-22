@@ -1,0 +1,341 @@
+/* ---------- Apertura de caja y movimientos de efectivo (.tn-*) ---------- */
+
+/* Barra arriba del buscador */
+.tn-barra {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #fff;
+  border-radius: 14px;
+  padding: 8px 10px 8px 16px;
+  font-size: 14px;
+  color: #24584a;
+  box-shadow: 0 2px 6px rgba(10, 80, 60, 0.06);
+}
+.tn-barra b {
+  color: #0f3d31;
+  font-variant-numeric: tabular-nums;
+}
+.tn-punto {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.18);
+}
+.tn-sep {
+  width: 1px;
+  height: 18px;
+  background: #d6ebe2;
+}
+.tn-btns {
+  margin-left: auto;
+  display: flex;
+  gap: 6px;
+}
+.tn-barra .tn-btn {
+  border: none;
+  border-radius: 999px;
+  padding: 7px 14px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.tn-barra .tn-btn.ent {
+  color: #0b6650;
+  background: #d6f3e7;
+}
+.tn-barra .tn-btn.sal {
+  color: #9a3412;
+  background: #fde9dc;
+}
+.tn-barra .tn-btn:hover {
+  filter: brightness(0.96);
+}
+
+/* Capa de "Abrir caja": tapa solo la zona de la Caja (el menú y Salir siguen funcionando) */
+.caja {
+  position: relative;
+}
+.tn-capa {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(238, 247, 243, 0.7);
+  backdrop-filter: blur(4px);
+}
+
+/* Ventanas */
+.tn-ventana {
+  position: relative;
+  width: min(420px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: #fff;
+  border-radius: 24px;
+  padding: 28px 28px 24px;
+  color: #0f3d31;
+  text-align: left;
+  box-shadow: 0 30px 80px rgba(6, 40, 30, 0.35);
+}
+.tn-ventana.ancha {
+  width: min(520px, 100%);
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+}
+.tn-ventana h2 {
+  margin: 0;
+  font-size: 24px;
+  text-align: center;
+  color: #0b4d3c;
+}
+.tn-ventana > p {
+  margin: -6px 0 0;
+  font-size: 14px;
+  text-align: center;
+  color: #4b7d6d;
+}
+.tn-ventana label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #0b6650;
+}
+.tn-icono {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto -4px;
+  border-radius: 20px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: linear-gradient(135deg, #34c995, #0f9a74);
+  box-shadow: 0 10px 24px rgba(15, 154, 116, 0.3);
+}
+.tn-icono svg {
+  width: 32px;
+  height: 32px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.tn-ventana .tn-x {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 50%;
+  background: #f0faf5;
+  color: #4b7d6d;
+  cursor: pointer;
+}
+
+/* Campo de dinero grande */
+.tn-monto {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #f0faf5;
+  border: 2px solid #9fdcc4;
+  border-radius: 16px;
+  padding: 6px 16px;
+}
+.tn-monto:focus-within {
+  border-color: #10b981;
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.15);
+}
+.tn-monto span {
+  font-size: 28px;
+  font-weight: 700;
+  color: #0f9a74;
+}
+.tn-ventana .tn-monto input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: none;
+  outline: none;
+  font: inherit;
+  font-size: 32px;
+  font-weight: 700;
+  color: #0f3d31;
+  font-variant-numeric: tabular-nums;
+}
+.tn-monto.chico {
+  border-width: 1px;
+  border-radius: 999px;
+  padding: 8px 16px;
+}
+.tn-ventana .tn-monto.chico span,
+.tn-ventana .tn-monto.chico input {
+  font-size: 18px;
+}
+
+/* Botones rápidos de fondo y motivos */
+.tn-rapidos,
+.tn-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.tn-ventana .tn-rapidos button {
+  flex: 1;
+}
+.tn-ventana .tn-rapidos button,
+.tn-ventana .tn-chips button {
+  border: 1px solid #cfe5db;
+  background: #fff;
+  color: #24584a;
+  border-radius: 999px;
+  padding: 7px 12px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.tn-ventana .tn-chips button {
+  font-weight: 500;
+  padding: 5px 12px;
+}
+.tn-ventana .tn-rapidos button.on,
+.tn-ventana .tn-chips button.on {
+  color: #fff;
+  border-color: #10b981;
+  background: #10b981;
+}
+.tn-ventana .tn-abrir {
+  height: 48px;
+  justify-content: center;
+  font-size: 16px;
+}
+.tn-ventana .tn-abrir:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.tn-ventana .tn-abrir.sal {
+  background: linear-gradient(135deg, #f59e6b, #ea580c);
+  box-shadow: 0 10px 22px rgba(234, 88, 12, 0.25);
+}
+
+/* Entrada / salida */
+.tn-tipo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.tn-ventana .tn-tipo button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  border: 2px solid #e3f2eb;
+  background: #fff;
+  border-radius: 14px;
+  padding: 10px;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  color: #4b7d6d;
+  cursor: pointer;
+}
+.tn-tipo small {
+  font-size: 12px;
+  font-weight: 400;
+}
+.tn-ventana .tn-tipo .ent.on {
+  color: #0b6650;
+  border-color: #10b981;
+  background: #f0fbf6;
+}
+.tn-ventana .tn-tipo .sal.on {
+  color: #9a3412;
+  border-color: #f59e6b;
+  background: #fff6ef;
+}
+.tn-campos {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 12px;
+}
+.tn-ventana .tn-motivo {
+  font: inherit;
+  font-size: 15px;
+  font-weight: 400;
+  color: #0f3d31;
+  background: #f0faf5;
+  border: 1px solid #9fdcc4;
+  border-radius: 999px;
+  padding: 10px 16px;
+  outline: none;
+  min-width: 0;
+}
+.tn-ventana .tn-motivo:focus {
+  border-color: #10b981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+}
+.tn-hay {
+  margin: 0;
+  font-size: 13px;
+  color: #4b7d6d;
+}
+.tn-listo {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #0b6650;
+  background: #d6f3e7;
+  border-radius: 10px;
+  padding: 8px 12px;
+}
+
+/* Lista de movimientos de hoy */
+.tn-lista {
+  display: flex;
+  flex-direction: column;
+  border-top: 2px dashed #d6ebe2;
+  padding-top: 12px;
+  font-size: 14px;
+}
+.tn-lista > b {
+  font-size: 13px;
+  color: #0b6650;
+  margin-bottom: 4px;
+}
+.tn-mov {
+  display: grid;
+  grid-template-columns: 48px 1fr auto;
+  gap: 10px;
+  padding: 6px 0;
+  border-bottom: 1px solid #eef7f3;
+}
+.tn-mov:last-child {
+  border-bottom: none;
+}
+.tn-mov .h {
+  color: #7a9e91;
+  font-variant-numeric: tabular-nums;
+}
+.tn-mov .m {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tn-mov .ent {
+  color: #0b8a63;
+}
+.tn-mov .sal {
+  color: #c2410c;
+}

@@ -35,6 +35,8 @@ export type {
     RGrupo,
     RHora,
     RMov,
+    RMovCaja,
+    RTurno,
     Renglon,
     Resumen,
     Tarea,

@@ -132,7 +132,9 @@ func (k *Caja) Cobrar(pagado int64, metodo string) (Ticket, error) {
 	if uid == 0 {
 		return Ticket{}, ErrSinSesion
 	}
-
+	if err := k.abierta(uid); err != nil {
+		return Ticket{}, err
+	}
 	v, err := services.Cobrar(k.store, &k.c, uid, models.MetodoPago(metodo), pagado)
 	if err != nil {
 		go imprimirVenta(k.store, v.ID, v.PagadoCentavos, v.CambioCentavos) // Imprime en segundo plano

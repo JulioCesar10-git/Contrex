@@ -14,6 +14,10 @@ import { Call as $Call, CancellablePromise as $CancellablePromise } from "@wails
 // @ts-ignore: Unused imports
 import * as $models from "./models.js";
 
+export function AbrirCaja(fondo: number): $CancellablePromise<$models.RTurno> {
+    return $Call.ByID(1550652852, fondo);
+}
+
 /**
  * Agregar suma 1 pieza de un producto por su ID
  */
@@ -49,11 +53,19 @@ export function Escanear(cod: string): $CancellablePromise<$models.Estado> {
     return $Call.ByID(3132613157, cod);
 }
 
+export function MovEfectivo(tipo: string, monto: number, motivo: string): $CancellablePromise<$models.RTurno> {
+    return $Call.ByID(4016215340, tipo, monto, motivo);
+}
+
 /**
  * Quitar saca un producto del carrito
  */
 export function Quitar(id: number): $CancellablePromise<$models.Estado> {
     return $Call.ByID(3877300831, id);
+}
+
+export function Turno(): $CancellablePromise<$models.RTurno> {
+    return $Call.ByID(371430117);
 }
 
 /**

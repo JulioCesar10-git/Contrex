@@ -44,7 +44,7 @@ func TestReportesServicio(t *testing.T) {
 	if m.Efectivo != 4400 {
 		t.Errorf("movimientos: %+v", m)
 	}
-	c, err := r.GuardarCorte(RCorteForm{UsuarioID: yo, Fecha: hoy, Fondo: 10000, Contado: 15000})
+	c, err := r.GuardarCorte(RCorteForm{UsuarioID: yo, Fecha: hoy, Fondo: 10000, Contado: 5000})
 	if err != nil {
 		t.Fatal(err)
 	}

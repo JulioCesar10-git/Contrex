@@ -27,7 +27,11 @@ func nuevaCajaPrueba(t *testing.T) *Caja {
 	if _, err := ses.Configurar("Admin", "admin", "admin123"); err != nil { // entra el admin
 		t.Fatal(err)
 	}
-	return NuevaCaja(store, ses)
+	k := NuevaCaja(store, ses)
+	if _, err := k.AbrirCaja(0); err != nil { // la caja empieza abierta, sin fondo
+		t.Fatal(err)
+	}
+	return k
 }
 
 func TestCajaVentaCompleta(t *testing.T) {

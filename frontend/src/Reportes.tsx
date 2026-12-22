@@ -2,8 +2,8 @@ import { useEffect, useState } from "react";
 import { Reportes as api, Sesion as ses, Ventas as vts } from "../bindings/contrex";
 import type { RAnalisis, RCorte, RCorteForm, RMov, Usr } from "../bindings/contrex/models";
 import { $, aCent, msg } from "./util";
-import "./Inventario.css"; // botones y ventanas 
-import "./Ventas.css"; // kpis, menú de exportar 
+import "./Inventario.css"; // botones y ventanas (.pv-*)
+import "./Ventas.css"; // kpis, menú de exportar y confirmación (.vt-*)
 import "./Reportes.css";
 
 // ---- Fechas ----
@@ -57,7 +57,7 @@ export default function Reportes() {
   );
 }
 
-// ================================ Analisis ================================
+// ================================ Análisis ================================
 function Analisis() {
   const at = atajos();
   const [desde, setDesde] = useState(at[2][1]); // "Este mes" al entrar
@@ -234,7 +234,7 @@ function Analisis() {
               </div>
             </section>
 
-            {/* ---- Por categoria ---- */}
+            {/* ---- Por categoría ---- */}
             <section className="rp-card">
               <header>
                 <h3>Por categoría</h3>
@@ -338,7 +338,7 @@ function Analisis() {
 }
 
 // ============================== Corte de caja ==============================
-// Billetes y monedas de México, en centavos
+// Billetes y monedas de México, en centavos.
 const DENOM: [number, string][] = [
   [100000, "b"], [50000, "b"], [20000, "b"], [10000, "b"], [5000, "b"], [2000, "b"],
   [1000, "m"], [500, "m"], [200, "m"], [100, "m"], [50, "m"],
@@ -388,8 +388,10 @@ function Corte() {
 
   const poner = (d: number, n: number) => setCuenta({ ...cuenta, [d]: Math.max(0, Math.floor(n) || 0) });
 
-  const fondoC = aCent(fondo);
-  const esperado = fondoC + (mov?.efectivo ?? 0);
+  const abrio = mov?.abrio ?? ""; // si abrió caja, el fondo sale de su apertura
+  const fondoC = abrio ? mov?.fondo ?? 0 : aCent(fondo);
+  const esperado = fondoC + (mov?.efectivo ?? 0) + (mov?.entradas ?? 0) - (mov?.salidas ?? 0);
+  const movs = mov?.movs ?? [];
   const contado = DENOM.reduce((s, [d]) => s + d * (cuenta[d] ?? 0), 0);
   const dif = contado - esperado;
   const yaHay = hist.some((h) => h.fecha === fecha && h.cajero === cajeros.find((c) => c.id === uid)?.nombre);
@@ -440,10 +442,19 @@ function Corte() {
               Día
               <input type="date" value={fecha} max={iso(new Date())} onChange={(e) => e.target.value && setFecha(e.target.value)} />
             </label>
-            <label>
-              Fondo inicial
-              <input inputMode="decimal" value={fondo} onChange={(e) => setFondo(e.target.value.replace(/[^\d.]/g, ""))} />
-            </label>
+            {abrio ? (
+              <label>
+                Fondo inicial
+                <span className="rc-abrio">
+                  {$(fondoC)} <small>abrió a las {abrio}</small>
+                </span>
+              </label>
+            ) : (
+              <label>
+                Fondo inicial <small className="rc-sin">(no abrió caja)</small>
+                <input inputMode="decimal" value={fondo} onChange={(e) => setFondo(e.target.value.replace(/[^\d.]/g, ""))} />
+              </label>
+            )}
           </div>
 
           <div className="rc-mov">
@@ -460,14 +471,37 @@ function Corte() {
               <b>{$(mov?.tarjeta ?? 0)}</b>
             </div>
             <div>
+              <small>Entradas</small>
+              <b className={mov?.entradas ? "rp-verde" : ""}>+{$(mov?.entradas ?? 0)}</b>
+            </div>
+            <div>
+              <small>Salidas</small>
+              <b className={mov?.salidas ? "rp-ambar" : ""}>−{$(mov?.salidas ?? 0)}</b>
+            </div>
+            <div>
               <small>Cancelados</small>
               <b className={mov?.cancelados ? "rp-rojo" : ""}>{mov?.cancelados ?? 0}</b>
             </div>
           </div>
 
+          {movs.length > 0 && (
+            <div className="rc-movs">
+              {movs.map((m) => (
+                <div key={m.id}>
+                  <span>{m.hora}</span>
+                  <span className="mo">{m.motivo}</span>
+                  <b className={m.tipo === "entrada" ? "rp-verde" : "rp-ambar"}>
+                    {m.tipo === "entrada" ? "+" : "−"}
+                    {$(m.monto)}
+                  </b>
+                </div>
+              ))}
+            </div>
+          )}
+
           <div className="rc-esperado">
             <small>
-              Debe haber en caja <em>(fondo + efectivo)</em>
+              Debe haber en caja <em>(fondo + efectivo + entradas − salidas)</em>
             </small>
             <strong>{$(esperado)}</strong>
           </div>
@@ -539,7 +573,7 @@ function Corte() {
                 <span>{aMx(h.fecha)}</span>
                 <span>{h.cajero}</span>
                 <span className="num">{h.tickets}</span>
-                <span className="num">{$(h.fondo + h.efectivo)}</span>
+                <span className="num">{$(h.fondo + h.efectivo + h.entradas - h.salidas)}</span>
                 <span className="num">{$(h.contado)}</span>
                 <span className="num">
                   <i className={"rc-pill " + (h.diferencia === 0 ? "cuadra" : h.diferencia < 0 ? "falta" : "sobra")}>
