@@ -43,10 +43,10 @@ export default function Turno({ act, onListo }: { act: number; onListo?: () => v
           En caja: <b>{$(t.enCaja)}</b>
         </span>
         <div className="tn-btns">
-          <button className="tn-btn ent" onClick={() => setMov("entrada")}>
+          <button type="button" className="tn-btn ent" onClick={() => setMov("entrada")}>
             + Entrada
           </button>
-          <button className="tn-btn sal" onClick={() => setMov("salida")}>
+          <button type="button" className="tn-btn sal" onClick={() => setMov("salida")}>
             − Salida
           </button>
         </div>
