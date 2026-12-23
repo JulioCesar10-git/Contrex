@@ -1,0 +1,280 @@
+/* ---------- Corte de caja del cajero (.mc-*) ---------- */
+
+.mc {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 16px;
+  align-items: start;
+}
+.mc-datos {
+  gap: 14px !important;
+}
+.mc-info {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.mc-info div {
+  display: flex;
+  flex-direction: column;
+  background: #f4faf7;
+  border-radius: 12px;
+  padding: 10px 14px;
+}
+.mc-info small {
+  font-size: 12px;
+  color: #7a9e91;
+}
+.mc-info b {
+  font-size: 17px;
+  color: #0f3d31;
+}
+.mc-pasos {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+  color: #24584a;
+}
+.mc-pasos li::marker {
+  color: #10b981;
+  font-weight: 700;
+}
+.mc-contado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 2px dashed #9fdcc4;
+  border-radius: 14px;
+  padding: 12px 16px;
+}
+.mc-contado small {
+  font-size: 15px;
+  color: #24584a;
+}
+.mc-contado strong {
+  font-size: 28px;
+  color: #0f3d31;
+  font-variant-numeric: tabular-nums;
+}
+.mc-notas {
+  font: inherit;
+  font-size: 14px;
+  color: #0f3d31;
+  background: #f4faf7;
+  border: 1px solid #cfe5db;
+  border-radius: 10px;
+  padding: 10px 12px;
+  height: 60px;
+  resize: none;
+  outline: none;
+}
+.mc-notas:focus {
+  border-color: #10b981;
+}
+.mc-cerrar {
+  height: 48px;
+  justify-content: center;
+  font-size: 16px;
+}
+.mc-aviso {
+  margin: -4px 0 0;
+  text-align: center;
+  font-size: 12px;
+  color: #7a9e91;
+}
+
+/* Sin abrir caja */
+.mc-vacio {
+  max-width: 420px;
+  margin: 60px auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+  background: #fff;
+  border-radius: 24px;
+  padding: 32px;
+  box-shadow: 0 2px 6px rgba(10, 80, 60, 0.06);
+}
+.mc-vacio h2 {
+  margin: 4px 0 0;
+  font-size: 20px;
+  color: #0b4d3c;
+}
+.mc-vacio p {
+  margin: 0 0 8px;
+  color: #4b7d6d;
+}
+.mc-vacio .pv-btn {
+  height: 44px;
+  padding: 0 26px;
+  justify-content: center;
+}
+.mc-ico {
+  width: 64px;
+  height: 64px;
+  border-radius: 20px;
+  display: grid;
+  place-items: center;
+  color: #0b8a63;
+  background: #e6f7ef;
+}
+.mc-ico svg {
+  width: 32px;
+  height: 32px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+/* Resultado */
+.mc-res {
+  display: flex;
+  justify-content: center;
+  padding-top: 10px;
+}
+.mc-final {
+  width: min(480px, 100%);
+  align-items: center;
+  text-align: center;
+  padding: 28px 28px 22px !important;
+  border-top: 6px solid #10b981;
+}
+.mc-final.falta {
+  border-top-color: #e11d48;
+}
+.mc-final.sobra {
+  border-top-color: #f59e0b;
+}
+.mc-sello {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 32px;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, #34c995, #0f9a74);
+}
+.mc-final.falta .mc-sello {
+  background: linear-gradient(135deg, #fb7185, #e11d48);
+}
+.mc-final.sobra .mc-sello {
+  background: linear-gradient(135deg, #fbbf24, #d97706);
+}
+.mc-final h2 {
+  margin: 4px 0 0;
+  font-size: 24px;
+  color: #0b4d3c;
+}
+.mc-final > p {
+  margin: -4px 0 4px;
+  color: #4b7d6d;
+}
+.mc-tabla {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  font-size: 15px;
+}
+.mc-tabla div {
+  display: flex;
+  justify-content: space-between;
+  padding: 7px 4px;
+  border-bottom: 1px solid #eef7f3;
+}
+.mc-tabla span {
+  color: #4b7d6d;
+}
+.mc-tabla b {
+  font-variant-numeric: tabular-nums;
+  color: #0f3d31;
+}
+.mc-tabla .tot b {
+  font-size: 16px;
+}
+.mc-tabla .dif {
+  border: none;
+  border-radius: 10px;
+  margin-top: 6px;
+  padding: 10px 12px;
+  font-weight: 700;
+}
+.mc-tabla .dif.cuadra {
+  background: #d6f3e7;
+}
+.mc-tabla .dif.falta {
+  background: #fde8eb;
+}
+.mc-tabla .dif.falta b {
+  color: #b4232f;
+}
+.mc-tabla .dif.sobra {
+  background: #fef3dc;
+}
+.mc-tabla .dif.sobra b {
+  color: #b45309;
+}
+.mc-extra {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  color: #7a9e91;
+}
+.mc-extra em {
+  color: #24584a;
+}
+
+/* Pantalla del cajero con pestañas (Caja / Mi corte) */
+.cj-main {
+  display: flex;
+  flex-direction: column;
+  background: #eef7f3;
+}
+.cj-vista {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+.cj-pad {
+  padding: 16px;
+}
+.cj-tabs {
+  display: flex;
+  gap: 4px;
+  align-self: flex-start;
+  background: #d9f2e6;
+  border-radius: 999px;
+  padding: 4px;
+  margin: 16px 16px 0;
+}
+.cj-tabs button {
+  border: none;
+  background: none;
+  border-radius: 999px;
+  padding: 8px 20px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  color: #24584a;
+  cursor: pointer;
+}
+.cj-tabs button.on {
+  color: #fff;
+  background: linear-gradient(135deg, #34c995, #0f9a74);
+  box-shadow: 0 6px 16px rgba(15, 154, 116, 0.3);
+}
+
+@media (max-width: 1000px) {
+  .mc {
+    grid-template-columns: 1fr;
+  }
+}

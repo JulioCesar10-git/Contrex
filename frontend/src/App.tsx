@@ -9,6 +9,7 @@ import General from "./General";
 import Ventas from "./Ventas";
 import Proveedores from "./Proveedores";
 import Reportes from "./Reportes";
+import MiCorte from "./MiCorte";
 import Ajustes from "./Ajustes";
 import "./App.css";
 
@@ -174,13 +175,31 @@ function Barra({ titulo, usr, salir, alertas }: { titulo: ReactNode; usr: Usr; s
   );
 }
 
-// ---------- Cajero: solo la caja ----------
+// ---------- Cajero: la caja y su corte ----------
 function Cajero({ usr, salir }: { usr: Usr; salir: () => void }) {
+  const [v, setV] = useState<"caja" | "corte">("caja");
+
   return (
     <div className="app">
       <Barra titulo={<Marca />} usr={usr} salir={salir} />
-      <main className="contenido">
-        <CajaPant />
+      <main className="contenido cj-main">
+        <div className="cj-tabs">
+          <button className={v === "caja" ? "on" : ""} onClick={() => setV("caja")}>
+            Caja
+          </button>
+          <button className={v === "corte" ? "on" : ""} onClick={() => setV("corte")}>
+            Mi corte
+          </button>
+        </div>
+        <div className="cj-vista">
+          {v === "caja" ? (
+            <CajaPant />
+          ) : (
+            <div className="cj-pad">
+              <MiCorte irCaja={() => setV("caja")} />
+            </div>
+          )}
+        </div>
       </main>
     </div>
   );

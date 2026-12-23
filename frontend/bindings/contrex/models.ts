@@ -167,6 +167,33 @@ export interface RHora {
     "total": number;
 }
 
+export interface RMiCorte {
+    /**
+     * abrió caja hoy
+     */
+    "abierta": boolean;
+
+    /**
+     * a qué hora abrió
+     */
+    "hora": string;
+
+    /**
+     * ventas que hizo hoy
+     */
+    "tickets": number;
+
+    /**
+     * ya hay corte
+     */
+    "hecho": boolean;
+
+    /**
+     * el resultado (solo si Hecho)
+     */
+    "corte": RCorte;
+}
+
 /**
  * Lo que vendio un cajero en un día
  */
@@ -192,6 +219,7 @@ export interface RMovCaja {
 
 export interface RTurno {
     "abierta": boolean;
+    "cerrada": boolean;
     "hora": string;
     "fondo": number;
     "ventas": number;

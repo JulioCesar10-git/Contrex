@@ -39,6 +39,10 @@ export function Cancelar(): $CancellablePromise<$models.Estado> {
     return $Call.ByID(4100519066);
 }
 
+export function CerrarCaja(contado: number, notas: string): $CancellablePromise<$models.RCorte> {
+    return $Call.ByID(2448863277, contado, notas);
+}
+
 /**
  * Cobrar cierra la venta
  */
@@ -51,6 +55,10 @@ export function Cobrar(pagado: number, metodo: string): $CancellablePromise<$mod
  */
 export function Escanear(cod: string): $CancellablePromise<$models.Estado> {
     return $Call.ByID(3132613157, cod);
+}
+
+export function MiCorte(): $CancellablePromise<$models.RMiCorte> {
+    return $Call.ByID(968476704);
 }
 
 export function MovEfectivo(tipo: string, monto: number, motivo: string): $CancellablePromise<$models.RTurno> {

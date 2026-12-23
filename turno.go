@@ -1,14 +1,16 @@
 package main
 
 import (
-	"contrex/internal/db"
 	"errors"
 	"time"
+
+	"contrex/internal/db"
 )
 
 // Apertura de caja y entradas/salidas de efectivo del cajero que tiene la sesion
 var (
 	ErrCajaCerrada = errors.New("abre la caja antes de cobrar")
+	ErrCajaCortada = errors.New("ya se hizo el corte de caja de hoy: la caja está cerrada")
 	ErrSinEfectivo = errors.New("no hay tanto efectivo en la caja")
 )
 
@@ -22,6 +24,7 @@ type RMovCaja struct {
 
 type RTurno struct {
 	Abierta  bool       `json:"abierta"`
+	Cerrada  bool       `json:"cerrada"`
 	Hora     string     `json:"hora"`
 	Fondo    int64      `json:"fondo"`
 	Ventas   int64      `json:"ventas"`
@@ -32,7 +35,15 @@ type RTurno struct {
 }
 
 func (k *Caja) abierta(uid int64) error {
-	ap, err := k.store.AperturaDe(uid, time.Now().Format(dia))
+	hoy := time.Now().Format(dia)
+	c, err := k.store.CorteDe(uid, hoy)
+	if err != nil {
+		return err
+	}
+	if c != nil {
+		return ErrCajaCortada
+	}
+	ap, err := k.store.AperturaDe(uid, hoy)
 	if err != nil {
 		return err
 	}
@@ -50,6 +61,10 @@ func (k *Caja) turno(uid int64) (RTurno, error) {
 	if err != nil || ap == nil {
 		return t, err
 	}
+	c, err := k.store.CorteDe(uid, hoy)
+	if err != nil {
+		return t, err
+	}
 	m, err := k.store.MovimientosDia(uid, hoy)
 	if err != nil {
 		return t, err
@@ -59,7 +74,7 @@ func (k *Caja) turno(uid int64) (RTurno, error) {
 		return t, err
 	}
 
-	t.Abierta, t.Hora, t.Fondo = true, ap.Hora, ap.Fondo
+	t.Abierta, t.Cerrada, t.Hora, t.Fondo = true, c != nil, ap.Hora, ap.Fondo
 	t.Ventas, t.Entradas, t.Salidas = m.Efectivo, m.Entradas, m.Salidas
 	t.EnCaja = m.Esperado(ap.Fondo)
 	for _, x := range ms {
@@ -94,12 +109,12 @@ func (k *Caja) MovEfectivo(tipo string, monto int64, motivo string) (RTurno, err
 	if uid == 0 {
 		return RTurno{}, ErrSinSesion
 	}
+	if err := k.abierta(uid); err != nil {
+		return RTurno{}, err
+	}
 	t, err := k.turno(uid)
 	if err != nil {
 		return t, err
-	}
-	if !t.Abierta {
-		return t, errors.New("abre la caja primero")
 	}
 	if tipo == "salida" && monto > t.EnCaja {
 		return t, ErrSinEfectivo

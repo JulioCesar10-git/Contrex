@@ -119,6 +119,10 @@
   background: linear-gradient(135deg, #34c995, #0f9a74);
   box-shadow: 0 10px 24px rgba(15, 154, 116, 0.3);
 }
+.tn-icono.gris {
+  background: linear-gradient(135deg, #9bb8ad, #5f8577);
+  box-shadow: none;
+}
 .tn-icono svg {
   width: 32px;
   height: 32px;

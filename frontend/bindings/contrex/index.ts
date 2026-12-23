@@ -34,6 +34,7 @@ export type {
     RDormido,
     RGrupo,
     RHora,
+    RMiCorte,
     RMov,
     RMovCaja,
     RTurno,

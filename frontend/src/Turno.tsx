@@ -5,8 +5,8 @@ import { $, aCent, msg } from "./util";
 import "./Inventario.css"; // fondo de las ventanas (.pv-fondo) y botones
 import "./Turno.css";
 
-// Barra de arriba de la Caja: apertura de caja y entradas/salidas de efectivo.
-// act cambia después de cada cobro, para refrescar "En caja".
+// Barra de arriba de la Caja: apertura de caja y entradas/salidas de efectivo
+// act cambia después de cada cobro, para refrescar "En caja"
 export default function Turno({ act, onListo }: { act: number; onListo?: () => void }) {
   const [t, setT] = useState<RTurno | null>(null); // null = cargando
   const [mov, setMov] = useState<"entrada" | "salida" | null>(null);
@@ -28,6 +28,22 @@ export default function Turno({ act, onListo }: { act: number; onListo?: () => v
           onListo?.();
         }}
       />
+    );
+
+  if (t.cerrada)
+    return (
+      <div className="tn-capa">
+        <div className="tn-ventana">
+          <div className="tn-icono gris">
+            <svg viewBox="0 0 24 24">
+              <rect x="3" y="10" width="18" height="10" rx="2" />
+              <path d="M7 10V7a5 5 0 0 1 10 0v3" />
+            </svg>
+          </div>
+          <h2>Caja cerrada</h2>
+          <p>Ya se hizo el corte de caja de hoy. Mañana podrás abrirla de nuevo.</p>
+        </div>
+      </div>
     );
 
   const movs = t.movs ?? [];
@@ -173,14 +189,14 @@ function Movimiento({
   const [listo, setListo] = useState("");
   const movs = t.movs ?? [];
 
-  // Escape cierra la ventana, esté donde esté el foco.
+  // Escape cierra la ventana, esté donde este el foco
   useEffect(() => {
     const k = (e: KeyboardEvent) => e.key === "Escape" && cerrar();
     window.addEventListener("keydown", k);
     return () => window.removeEventListener("keydown", k);
   }, [cerrar]);
 
-  // Al cambiar de entrada a salida, se limpia el mensaje.
+  // Al cambiar de entrada a salida, se limpia el mensaje
   useEffect(() => {
     setErr("");
     setListo("");
