@@ -250,6 +250,22 @@
   font-size: 20px;
 }
 
+.caja .tk-impr {
+  align-self: flex-start;
+  margin-top: 4px;
+  border: 1px solid #12a37c;
+  background: #fff;
+  color: #0b7a5c;
+  border-radius: 999px;
+  padding: 5px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.caja .tk-impr:hover {
+  background: #d6f3e7;
+}
+
 /* Quita las flechitas de los campos numéricos */
 .caja input[type="number"]::-webkit-outer-spin-button,
 .caja input[type="number"]::-webkit-inner-spin-button {

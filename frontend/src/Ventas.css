@@ -566,3 +566,12 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Botón de reimprimir dentro del ticket */
+.vt-ticket .vt-reimp {
+  width: 100%;
+  height: 42px;
+  margin-top: 16px;
+  justify-content: center;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}

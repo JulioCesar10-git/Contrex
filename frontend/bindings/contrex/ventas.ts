@@ -51,6 +51,13 @@ export function Periodo(desde: string, hasta: string): $CancellablePromise<$mode
 }
 
 /**
+ * Reimprimir --Admin-- vuelve a imprimir cualquier ticket
+ */
+export function Reimprimir(id: number): $CancellablePromise<void> {
+    return $Call.ByID(2575161821, id);
+}
+
+/**
  * Ticket regresa un ticket con sus productos
  */
 export function Ticket(id: number): $CancellablePromise<$models.VDetalle> {

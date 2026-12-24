@@ -72,6 +72,13 @@ export function Quitar(id: number): $CancellablePromise<$models.Estado> {
     return $Call.ByID(3877300831, id);
 }
 
+/**
+ * Reimprimir --Cajero-- vuelve a imprimir uso de sus tickets de hoy
+ */
+export function Reimprimir(id: number): $CancellablePromise<void> {
+    return $Call.ByID(1086824423, id);
+}
+
 export function Turno(): $CancellablePromise<$models.RTurno> {
     return $Call.ByID(371430117);
 }

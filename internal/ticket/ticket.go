@@ -40,6 +40,7 @@ type Venta struct {
 	Pagado int64
 	Cambio int64
 	Lineas []Linea
+	Nota   string
 }
 
 // Texto arma el ticket completo, ancho = caracteres por renglon
@@ -65,6 +66,12 @@ func Texto(n Negocio, v Venta, ancho int) string {
 		put(centrar("RFC: "+strings.ToUpper(n.RFC), ancho))
 	}
 	put(sep)
+
+	if v.Nota != "" {
+		put(centrar("*** "+v.Nota+" ***", ancho))
+		put(sep)
+	}
+
 	put(lados(fmt.Sprintf("Folio: %06d", v.Folio), v.Fecha, ancho))
 	if v.Cajero != "" {
 		put("Le atendió: " + cortar(v.Cajero, ancho-12))

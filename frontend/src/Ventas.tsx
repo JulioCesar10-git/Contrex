@@ -134,6 +134,7 @@ function Detalle({ inicial, regresar }: { inicial: { desde: string; hasta: strin
   const [ticket, setTicket] = useState<VDetalle | null>(null);
   const [cancelar, setCancelar] = useState<VTicket | null>(null);
   const [err, setErr] = useState("");
+  const [impreso, setImpreso] = useState(""); // aviso de "ticket enviado a la impresora"
 
   const cargar = () =>
     api
@@ -160,6 +161,17 @@ function Detalle({ inicial, regresar }: { inicial: { desde: string; hasta: strin
   async function verTicket(id: number) {
     try {
       setTicket(await api.Ticket(id));
+    } catch (e) {
+      setErr(msg(e));
+    }
+  }
+
+  async function reimprimir(id: number) {
+    setErr("");
+    try {
+      await api.Reimprimir(id);
+      setImpreso(`Ticket #${id} enviado a la impresora`);
+      setTimeout(() => setImpreso(""), 3000);
     } catch (e) {
       setErr(msg(e));
     }
@@ -218,6 +230,12 @@ function Detalle({ inicial, regresar }: { inicial: { desde: string; hasta: strin
           )}
         </div>
       </div>
+
+      {impreso && (
+        <div className="vt-guardado">
+          <span>🖨 {impreso}</span>
+        </div>
+      )}
 
       {archivo && (
         <div className="vt-guardado">
@@ -280,6 +298,9 @@ function Detalle({ inicial, regresar }: { inicial: { desde: string; hasta: strin
                   <button className="vt-ico" title="Ver ticket" onClick={() => verTicket(x.id)}>
                     <Ojo />
                   </button>
+                  <button className="vt-ico" title="Reimprimir ticket" onClick={() => reimprimir(x.id)}>
+                    <Impr />
+                  </button>
                   <button className="vt-ico rojo" title="Cancelar venta" disabled={x.cancelada} onClick={() => setCancelar(x)}>
                     <Bote />
                   </button>
@@ -313,7 +334,14 @@ function Detalle({ inicial, regresar }: { inicial: { desde: string; hasta: strin
         </button>
       </div>
 
-      {ticket && <VerTicket d={ticket} cerrar={() => setTicket(null)} cancelar={() => setCancelar(ticket.ticket)} />}
+      {ticket && (
+        <VerTicket
+          d={ticket}
+          cerrar={() => setTicket(null)}
+          cancelar={() => setCancelar(ticket.ticket)}
+          imprimir={() => reimprimir(ticket.ticket.id)}
+        />
+      )}
       {cancelar && <Confirmar t={cancelar} no={() => setCancelar(null)} si={confirmarCancelar} />}
     </div>
   );
@@ -330,7 +358,7 @@ function Kpi({ t, v, sub, verde, rojo, fuerte }: { t: string; v: string; sub?: s
 }
 
 // ---------- Ventana: ticket ----------
-function VerTicket({ d, cerrar, cancelar }: { d: VDetalle; cerrar: () => void; cancelar: () => void }) {
+function VerTicket({ d, cerrar, cancelar, imprimir }: { d: VDetalle; cerrar: () => void; cancelar: () => void; imprimir: () => void }) {
   const t = d.ticket;
   const lineas = d.lineas ?? [];
   return (
@@ -365,6 +393,9 @@ function VerTicket({ d, cerrar, cancelar }: { d: VDetalle; cerrar: () => void; c
           <span>Cambio</span>
           <b>{$(d.cambio)}</b>
         </div>
+        <button className="pv-btn vt-reimp" onClick={imprimir}>
+          🖨 Reimprimir ticket
+        </button>
         <div className="vt-botones">
           <button className="pv-cancelar" onClick={cerrar}>
             Cerrar
@@ -413,6 +444,11 @@ const Ojo = () => (
   <svg viewBox="0 0 24 24">
     <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" />
     <circle cx="12" cy="12" r="3" />
+  </svg>
+);
+const Impr = () => (
+  <svg viewBox="0 0 24 24">
+    <path d="M6 9V3h12v6M6 18H4v-7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v7h-2M6 14h12v7H6z" />
   </svg>
 );
 const Bote = () => (

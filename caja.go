@@ -137,7 +137,7 @@ func (k *Caja) Cobrar(pagado int64, metodo string) (Ticket, error) {
 	}
 	v, err := services.Cobrar(k.store, &k.c, uid, models.MetodoPago(metodo), pagado)
 	if err != nil {
-		go imprimirVenta(k.store, v.ID, v.PagadoCentavos, v.CambioCentavos) // Imprime en segundo plano
+		go imprimirVenta(k.store, v.ID) // Imprime en segundo plano
 		return Ticket{}, err
 	}
 	return Ticket{ID: v.ID, Total: v.TotalCentavos, Pagado: v.PagadoCentavos, Cambio: v.CambioCentavos}, nil

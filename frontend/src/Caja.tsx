@@ -273,6 +273,19 @@ export default function Caja() {
           <div className="ticket">
             <span>✓ Venta #{tk.id} registrada</span>
             <strong>Cambio: {$(tk.cambio)}</strong>
+            <button
+              type="button"
+              className="tk-impr"
+              onClick={() =>
+                api
+                  .Reimprimir(tk.id)
+                  .then(() => setErr(""))
+                  .catch((e) => setErr(msg(e)))
+                  .finally(foco)
+              }
+            >
+              🖨 Imprimir ticket
+            </button>
           </div>
         )}
       </aside>

@@ -208,29 +208,16 @@ func imprimir(impresora, texto string) error {
 }
 
 // imprimirVenta imprime el ticket de una venta, si está activado, imprimir al cobrar
-func imprimirVenta(store *db.Store, id, pagado, cambio int64) {
+func imprimirVenta(store *db.Store, id int64) {
 	c, err := leerConf(store)
 	if err != nil || !c.Auto || c.Impresora == "" {
 		return
 	}
-	tk, err := store.TicketPorID(id)
+	txt, err := textoVenta(store, c, id, "")
+	if err == nil {
+		err = imprimir(c.Impresora, txt)
+	}
 	if err != nil {
-		log.Println("ticket:", err)
-		return
-	}
-	ls, err := store.Lineas(id)
-	if err != nil {
-		log.Println("ticket:", err)
-		return
-	}
-	v := ticket.Venta{Folio: tk.ID, Cajero: tk.Cajero, Metodo: tk.Metodo, Total: tk.Total, Pagado: pagado, Cambio: cambio}
-	if f, err := time.Parse("2006-01-02 15:04:05", tk.Fecha); err == nil {
-		v.Fecha = f.Format("02/01/2006 15:04")
-	}
-	for _, l := range ls {
-		v.Lineas = append(v.Lineas, ticket.Linea{Nombre: l.Nombre, Cant: l.Cant, Precio: l.Precio, Subtotal: l.Subtotal})
-	}
-	if err := imprimir(c.Impresora, ticket.Texto(negocio(c), v, c.Ancho)); err != nil {
 		log.Println("ticket:", err)
 	}
 }
