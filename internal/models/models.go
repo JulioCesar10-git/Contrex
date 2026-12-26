@@ -76,7 +76,7 @@ type MetodoPago string
 
 const (
 	PagoEfectivo MetodoPago = "efectivo"
-	PagoTarjeta  MetodoPago = "targeta"
+	PagoTarjeta  MetodoPago = "tarjeta"
 )
 
 // Venta para el ticket completo

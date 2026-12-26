@@ -26,6 +26,13 @@ export function Agregar(id: number): $CancellablePromise<$models.Estado> {
 }
 
 /**
+ * BuscarVenta trae un ticket para devolverlo
+ */
+export function BuscarVenta(id: number): $CancellablePromise<$models.RVentaDev> {
+    return $Call.ByID(4156060759, id);
+}
+
+/**
  * Cambiar pone una cantidad exacta a un producto del carrito
  */
 export function Cambiar(id: number, cant: number): $CancellablePromise<$models.Estado> {
@@ -48,6 +55,13 @@ export function CerrarCaja(contado: number, notas: string): $CancellablePromise<
  */
 export function Cobrar(pagado: number, metodo: string): $CancellablePromise<$models.Ticket> {
     return $Call.ByID(3814896098, pagado, metodo);
+}
+
+/**
+ * Devolver regresa piezas de un ticket al stock
+ */
+export function Devolver(f: $models.RDevForm): $CancellablePromise<$models.RDev> {
+    return $Call.ByID(1285933702, f);
 }
 
 /**

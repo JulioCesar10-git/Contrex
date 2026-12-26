@@ -139,6 +139,26 @@ export interface RCorteForm {
     "notas": string;
 }
 
+/**
+ * RDev es el resultado
+ */
+export interface RDev {
+    "id": number;
+    "total": number;
+    "metodo": string;
+}
+
+/**
+ * RDevForm es lo que manda React para hacer la devolucion
+ */
+export interface RDevForm {
+    "ventaId": number;
+    "items": RItemDev[] | null;
+    "motivo": string;
+    "admUsuario": string;
+    "admClave": string;
+}
+
 export interface RDia {
     "dia": string;
     "tickets": number;
@@ -165,6 +185,25 @@ export interface RHora {
     "hora": number;
     "tickets": number;
     "total": number;
+}
+
+/**
+ * RItemDev es cuántas piezas de un producto se devuelven
+ */
+export interface RItemDev {
+    "productoId": number;
+    "cant": number;
+}
+
+/**
+ * RLineaDev es un producto del ticket en la ventana de devolucion
+ */
+export interface RLineaDev {
+    "productoId": number;
+    "nombre": string;
+    "vendida": number;
+    "devuelta": number;
+    "precio": number;
 }
 
 export interface RMiCorte {
@@ -227,6 +266,19 @@ export interface RTurno {
     "salidas": number;
     "enCaja": number;
     "movs": RMovCaja[] | null;
+}
+
+/**
+ * RVentaDev es el ticket que se va a devolver
+ */
+export interface RVentaDev {
+    "id": number;
+    "fecha": string;
+    "cajero": string;
+    "metodo": string;
+    "total": number;
+    "cancelada": boolean;
+    "lineas": RLineaDev[] | null;
 }
 
 /**

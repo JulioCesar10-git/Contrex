@@ -1,0 +1,213 @@
+/* ---------- Devoluciones (.dv-*) ---------- */
+
+.tn-ventana.dv {
+  width: min(560px, 100%);
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+}
+
+/* Buscar por folio */
+.dv-buscar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #f0faf5;
+  border: 1px solid #9fdcc4;
+  border-radius: 999px;
+  padding: 4px 4px 4px 16px;
+}
+.dv-buscar:focus-within {
+  border-color: #10b981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+}
+.dv-buscar span {
+  font-size: 18px;
+  font-weight: 700;
+  color: #0f9a74;
+}
+.tn-ventana .dv-buscar input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: none;
+  outline: none;
+  padding: 6px 0;
+  font: inherit;
+  font-size: 17px;
+  color: #0f3d31;
+}
+.tn-ventana .dv-buscar button {
+  border: none;
+  border-radius: 999px;
+  padding: 9px 20px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(135deg, #34c995, #0f9a74);
+  cursor: pointer;
+}
+.tn-ventana .dv-buscar button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* Datos del ticket */
+.dv-tk {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}
+.dv-tk b {
+  font-size: 16px;
+}
+.dv-tk span {
+  color: #4b7d6d;
+}
+.dv-met {
+  margin-left: auto;
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 3px 10px;
+  color: #0b6650;
+  background: #d6f3e7;
+}
+.dv-met.tarjeta {
+  color: #1e4f8a;
+  background: #dfeafb;
+}
+
+/* Lista de productos del ticket */
+.dv-lista {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #e3f2eb;
+  border-radius: 14px;
+  overflow: hidden;
+}
+.dv-enc {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #4b7d6d;
+  background: #f4faf7;
+}
+.tn-ventana .dv-todo {
+  border: none;
+  background: none;
+  color: #0b8a63;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.dv-lin {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-top: 1px solid #eef7f3;
+}
+.dv-lin.sel {
+  background: #fff6ef;
+}
+.dv-lin.fuera {
+  opacity: 0.55;
+}
+.dv-nom {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.dv-nom b {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dv-nom small {
+  font-size: 12px;
+  color: #7a9e91;
+}
+.dv-cant {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.tn-ventana .dv-cant button {
+  width: 30px;
+  height: 30px;
+  border: 1px solid #cfe5db;
+  border-radius: 50%;
+  background: #fff;
+  color: #0b6650;
+  font-size: 17px;
+  line-height: 1;
+  cursor: pointer;
+}
+.tn-ventana .dv-cant button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.dv-cant span {
+  min-width: 44px;
+  text-align: center;
+  font-size: 17px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.dv-cant small {
+  font-size: 12px;
+  font-weight: 400;
+  color: #9bb8ad;
+}
+.dv-ya {
+  font-size: 12px;
+  font-weight: 600;
+  color: #7a9e91;
+}
+
+/* Autorización del admin */
+.dv-aut {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: #fff8eb;
+  border: 1px solid #fde2b3;
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-size: 13px;
+  color: #8a5a12;
+}
+.dv-aut div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.tn-ventana .dv-aut input {
+  min-width: 0;
+  font: inherit;
+  font-size: 14px;
+  color: #0f3d31;
+  background: #fff;
+  border: 1px solid #f3d29a;
+  border-radius: 10px;
+  padding: 9px 12px;
+  outline: none;
+}
+.tn-ventana .dv-aut input:focus {
+  border-color: #f59e0b;
+}
+
+/* Botón de devolución en la barra de la caja */
+.tn-barra .tn-btn.dev {
+  color: #24584a;
+  background: #eef4f1;
+}

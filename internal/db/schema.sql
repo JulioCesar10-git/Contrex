@@ -118,3 +118,23 @@ CREATE TABLE IF NOT EXISTS movs_caja (
     monto      INTEGER NOT NULL CHECK (monto > 0),
     motivo     TEXT    NOT NULL 
 );
+
+CREATE TABLE IF NOT EXISTS devoluciones (
+    id              INTEGER PRIMARY KEY AUTOINCREMENT,
+    venta_id        INTEGER NOT NULL REFERENCES ventas (id),
+    usuario_id      INTEGER NOT NULL REFERENCES usuarios (id),
+    autorizo        INTEGER NOT NULL REFERENCES usuarios (id),
+    fecha           TEXT    NOT NULL,
+    metodo          TEXT    NOT NULL,
+    total           INTEGER NOT NULL,
+    motivo          TEXT    NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS detalle_devolucion (
+    id              INTEGER PRIMARY  KEY AUTOINCREMENT,
+    devolucion_id   INTEGER NOT NULL REFERENCES devoluciones (id),
+    producto_id     INTEGER NOT NULL REFERENCES productos (id),
+    cantidad        INTEGER NOT NULL CHECK (cantidad > 0),
+    precio_unitario INTEGER NOT NULL,
+    subtotal        INTEGER NOT NULL
+);

@@ -186,6 +186,11 @@ func (v *Ventas) Cancelar(id int64) error {
 	if !v.ses.admin() {
 		return ErrPermiso
 	}
+	if hay, err := v.store.TieneDevoluciones(id); err != nil {
+		return err
+	} else if hay {
+		return ErrConDevolucion
+	}
 	return v.store.CancelarVenta(id)
 }
 

@@ -1,15 +1,18 @@
 import { useEffect, useRef, useState } from "react";
 import { Caja as api } from "../bindings/contrex";
 import type { RTurno } from "../bindings/contrex/models";
+import Devolucion from "./Devolucion";
 import { $, aCent, msg } from "./util";
 import "./Inventario.css"; // fondo de las ventanas (.pv-fondo) y botones
 import "./Turno.css";
 
-// Barra de arriba de la Caja: apertura de caja y entradas/salidas de efectivo
-// act cambia después de cada cobro, para refrescar "En caja"
+// Barra de arriba de la Caja: apertura de caja y entradas/salidas de efectivo.
+// act cambia después de cada cobro, para refrescar "En caja".
 export default function Turno({ act, onListo }: { act: number; onListo?: () => void }) {
   const [t, setT] = useState<RTurno | null>(null); // null = cargando
   const [mov, setMov] = useState<"entrada" | "salida" | null>(null);
+  const [dev, setDev] = useState(false); // ventana de devolución
+  const [ver, setVer] = useState(0); // sube para volver a cargar el turno
   const [err, setErr] = useState("");
 
   useEffect(() => {
@@ -17,7 +20,7 @@ export default function Turno({ act, onListo }: { act: number; onListo?: () => v
       .Turno()
       .then(setT)
       .catch((e) => setErr(msg(e)));
-  }, [act]);
+  }, [act, ver]);
 
   if (!t) return err ? <p className="pv-error">{err}</p> : null;
   if (!t.abierta)
@@ -59,6 +62,9 @@ export default function Turno({ act, onListo }: { act: number; onListo?: () => v
           En caja: <b>{$(t.enCaja)}</b>
         </span>
         <div className="tn-btns">
+          <button type="button" className="tn-btn dev" onClick={() => setDev(true)}>
+            ↩ Devolución
+          </button>
           <button type="button" className="tn-btn ent" onClick={() => setMov("entrada")}>
             + Entrada
           </button>
@@ -67,6 +73,16 @@ export default function Turno({ act, onListo }: { act: number; onListo?: () => v
           </button>
         </div>
       </div>
+
+      {dev && (
+        <Devolucion
+          cerrar={() => {
+            setDev(false);
+            onListo?.();
+          }}
+          hecho={() => setVer(ver + 1)}
+        />
+      )}
 
       {mov && (
         <Movimiento
