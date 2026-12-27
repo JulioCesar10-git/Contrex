@@ -47,6 +47,31 @@ const ICONOS: Record<string, ReactNode> = {
     </>
   ),
   grafica: <path d="M3 3v18h18M7 15l4-4 3 3 6-7" />,
+
+  bolsa: <path d="M5 8h14l1 13H4zM9 10V6a3 3 0 0 1 6 0v4" />,
+  tarjeta: <path d="M3 5h18v14H3zM3 10h18M6 15h4" />,
+  moneda: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M15 9c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2.2 3 1 3 2.3-1.3 2.3-3 2.3c-1.4 0-2.5-.6-3-1.6M12 5.5v2M12 16.5v2" />
+    </>
+  ),
+  tienda: <path d="M3 9l1.5-5h15L21 9zM4 9v11h16V9M9 20v-6h6v6" />,
+  calculadora: <path d="M5 2h14v20H5zM8 6h8v3H8zM8 13h1M12 13h1M16 13h0M8 17h1M12 17h1M16 17h0" />,
+  impresora: <path d="M6 9V3h12v6M6 18H3v-9h18v9h-3M6 14h12v7H6z" />,
+  porciento: (
+    <>
+      <circle cx="7" cy="7" r="3" />
+      <circle cx="17" cy="17" r="3" />
+      <path d="M19 5L5 19" />
+    </>
+  ),
+  reloj: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7v5l3 2" />
+    </>
+  ),
 };
 
 // Dónde va cada icono
@@ -59,6 +84,14 @@ const FONDO = [
   { i: "grafica", x: 88, y: 42, s: 130, r: 0 },
   { i: "caja", x: 8, y: 76, s: 140, r: 8 },
   { i: "camion", x: 84, y: 76, s: 150, r: 0 },
+  { i: "reloj", x: 47, y: 6, s: 100, r: 0, ext: true },
+  { i: "bolsa", x: 10, y: 24, s: 120, r: 8, ext: true },
+  { i: "tarjeta", x: 82, y: 24, s: 120, r: -10, ext: true },
+  { i: "moneda", x: 10, y: 59, s: 110, r: 0, ext: true },
+  { i: "tienda", x: 82, y: 59, s: 120, r: 0, ext: true },
+  { i: "calculadora", x: 26, y: 83, s: 115, r: -8, ext: true },
+  { i: "porciento", x: 47, y: 85, s: 100, r: 0, ext: true },
+  { i: "impresora", x: 66, y: 83, s: 120, r: 8, ext: true },
 ];
 
 function Fondo() {
@@ -67,6 +100,7 @@ function Fondo() {
       {FONDO.map((f) => (
         <svg
           key={f.i}
+          className={f.ext ? "extra" : ""}
           viewBox="0 0 24 24"
           style={{ left: `${f.x}%`, top: `${f.y}%`, width: f.s, height: f.s, rotate: `${f.r}deg` }}
         >
@@ -169,7 +203,6 @@ export default function Login({ onEntrar }: { onEntrar: (u: Usr) => void }) {
                   type={ver ? "text" : "password"}
                   value={clave}
                   onChange={(e) => setClave(e.target.value)}
-                  placeholder="Ingresa tu contraseña"
                 />
                 <button
                   type="button"

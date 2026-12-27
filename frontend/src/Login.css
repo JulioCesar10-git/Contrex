@@ -216,3 +216,13 @@
     transform: scale(1.2);
   }
 }
+
+/* Iconos extra: solo con la ventana grande */
+.fondo svg.extra {
+  display: none;
+}
+@media (min-width: 1400px) and (min-height: 850px) {
+  .fondo svg.extra {
+    display: block;
+  }
+}
